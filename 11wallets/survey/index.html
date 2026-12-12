@@ -219,8 +219,8 @@ const Q = [
   { id:"plan_style", type:"multi", title:"How would you like to plan your spending?", hint:"Pick all that apply.",
     options:["A % of income for each category (like 50/30/20)","A fixed monthly limit per category","Save first, spend the rest freely","Just see where my money goes","I don't want a plan"] },
 
-  { id:"category_count", type:"single", title:"How many spending categories feel right to you?",
-    options:["Up to 5","6–10","11–15","More than 15","As many as I need","I don't use categories"] },
+  { id:"top_categories", type:"multi", max:5, title:"Where does most of your money go?", hint:"Pick up to 5, or add your own.",
+    options:["Rent or mortgage","Groceries","Eating out and coffee","Transport","Bills and subscriptions","Health and beauty","Clothes and shopping","Travel","Kids and family","Fun and hobbies","Savings and investing","Gifts and donations"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what does “wallet” mean to you?",
     options:["A card or bank account","A spending category (like Food or Home)","A savings pot or goal","Cash only","Not sure"] },
