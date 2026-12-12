@@ -39,8 +39,13 @@
   }
   .brand{font-size:15px;font-weight:600;letter-spacing:-.2px}
   .brand span{color:var(--muted);font-weight:500}
-  .progress{flex:1;height:4px;background:var(--card-2);border-radius:4px;overflow:hidden}
-  .progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:4px;transition:width .4s ease}
+  .steps{flex:1;display:flex;gap:4px;align-items:center;max-width:560px}
+  .steps i{flex:1;height:4px;border-radius:4px;background:var(--card-2);transition:background .3s ease}
+  .steps i.done{background:var(--lime)}
+  .steps i.now{background:#FFFFFF}
+  .top{justify-content:center}
+  .top-inner{width:100%;max-width:560px;display:flex;align-items:center;gap:12px}
+  .count{min-width:auto;white-space:nowrap}
   .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
 
   main{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 20px 120px}
@@ -153,8 +158,10 @@
 <body>
 
 <header class="top">
-  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-  <div class="count" id="count"></div>
+  <div class="top-inner">
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="count" id="count"></div>
+  </div>
 </header>
 
 <main><div id="stage"></div></main>
@@ -179,13 +186,16 @@
    ===================================================================== */
 const ENDPOINT = "https://formsubmit.co/ajax/yuliia.krusser@gmail.com";
 
-const noApps = () => { const a = answers.apps_used || []; return a.every(x => x==="No, never" || x.startsWith("I use AI")); };
+const noApps = () => !(answers.track_with || []).includes("A finance or budgeting app");
 
 const Q = [
   { id:"intro", type:"intro" },
 
-  { id:"apps_used", type:"multi", title:"Have you ever used a finance or budgeting app?", hint:"Pick all you've used, or add your own.",
-    options:["YNAB","Monarch Money","Copilot Money","Spendee","Wallet by BudgetBakers","Money Manager","Monefy","Goodbudget","Toshl Finance","Cashew","I use AI like ChatGPT or Claude for it","No, never"], other:true },
+  { id:"track_with", type:"multi", title:"What do you use to track your finances?", hint:"Pick all that apply, or add your own.",
+    options:["My bank's app","A finance or budgeting app","AI like ChatGPT or Claude","A spreadsheet or notes","I don't track them"], other:true },
+
+  { id:"apps_used", type:"multi", title:"Which finance apps?", hint:"Pick all you use or have used, or add your own.", skipIf: noApps,
+    options:["YNAB","Monarch Money","Copilot Money","Spendee","Wallet by BudgetBakers","Money Manager","Monefy","Goodbudget","Toshl Finance","Cashew"], other:true },
 
   { id:"apps_like", type:"multi", title:"What do you like about the apps you use?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["Quick to add a spending","Automatic bank sync","Clear charts and stats","Budgets and limits","Savings goals","Nice design","Several currencies","Sharing with a partner","Helpful reminders and tips","Free or good price"], other:true },
@@ -237,9 +247,9 @@ function progress(){
   const q = Q[i];
   const vis = visibleQs();
   const idx = vis.indexOf(q);
-  const pct = q.type==="done" ? 100 : q.type==="intro" ? 0 : (idx / vis.length) * 100;
-  document.getElementById("prog").style.width = pct + "%";
-  document.getElementById("count").textContent = idx >= 0 ? `${idx+1}/${vis.length}` : "";
+  const cur = q.type==="done" ? vis.length : q.type==="intro" ? -1 : idx;
+  document.getElementById("steps").innerHTML = vis.map((_,k) => `<i class="${k<cur?"done":k===cur?"now":""}"></i>`).join("");
+  document.getElementById("count").textContent = idx >= 0 ? `Step ${idx+1} of ${vis.length}` : q.type==="intro" ? `${vis.length} steps` : "";
 }
 
 function optionsList(q){
@@ -274,7 +284,7 @@ function render(){
       <p class="hint">Your answers are in. I'll be in touch with your discount when the app is ready.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
-    html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
+    html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""} · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()}</div>
             <h2>${esc(q.title)}</h2>
             ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
 
@@ -350,13 +360,13 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(No, never|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
+    const exclusive = /^(I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
         if(q.conflicts && q.conflicts[v]) cur = cur.filter(x => !q.conflicts[v].includes(x));
-        cur = cur.filter(x => !/^(No, never|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
+        cur = cur.filter(x => !/^(I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
