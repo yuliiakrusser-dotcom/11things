@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r27";
+const BUILD = "2026-12-12-r28";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -468,7 +468,7 @@ function go(dir){
 }
 
 function payload(){
-  const p = { submitted_at: new Date().toISOString(), language: navigator.language || "", source: location.href.split("?")[0] };
+  const p = { submitted_at: new Date().toISOString(), device_language: navigator.language || "", source: location.href.split("?")[0] };
   realQs.forEach(q => {
     let a = answers[q.id];
     if(Array.isArray(a)) a = a.map(x => x==="Other" && others[q.id] ? "Other: "+others[q.id] : x).join("; ");
