@@ -136,6 +136,8 @@
   .btn.primary{flex:1;background:var(--text);color:#000}
   .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
   .btn.ghost{background:var(--card);color:var(--text);width:54px;padding:16px 0;display:grid;place-items:center}
+  .bar.intro{justify-content:center}
+  .bar.intro .btn.primary{flex:none;padding:16px 56px}
   .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
   @media (hover:none){.enter-hint{display:none}}
 
@@ -271,7 +273,8 @@ function optionsList(q){
 function render(){
   const q = Q[i];
   progress();
-  backBtn.style.visibility = (i===0 || q.type==="done") ? "hidden" : "visible";
+  backBtn.style.display = (i===0 || q.type==="done") ? "none" : "";
+  document.querySelector(".bar").classList.toggle("intro", q.type==="intro");
   bottom.style.display = q.type==="done" ? "none" : "flex";
   let html = "";
   const idx = visibleQs().indexOf(q);
