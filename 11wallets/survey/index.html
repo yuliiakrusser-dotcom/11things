@@ -201,7 +201,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r22";
+const BUILD = "2026-12-12-r23";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -330,7 +330,7 @@ function render(){
         <div class="orb o1" style="left:0;top:0;width:120px;height:120px"></div>
       </div>
       <h1>Thank you!</h1>
-      <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
+      <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. I really appreciate your help and support." : "Thank you for your help."}</p>
       <div class="summary-chip" id="status" style="display:none"></div>`;
   } else {
     html = `<div class="eyebrow">${q.optional ? "Optional" : q.type==="multi" ? (q.max ? "Choose up to "+q.max : "Choose one or multiple") : q.type==="single" ? "Choose one" : ""}</div>
