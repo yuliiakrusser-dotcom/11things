@@ -305,7 +305,7 @@ function render(){
       <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
-    html = `<div class="eyebrow">${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
+    html = `<div class="eyebrow">${q.optional ? "Optional" : q.type==="multi" ? (q.max ? "Choose up to "+q.max : "Choose one or multiple") : q.type==="single" ? "Choose one" : ""}</div>
             <h2>${esc(q.title)}</h2>
             ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
 
