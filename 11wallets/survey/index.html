@@ -204,7 +204,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r44";
+const BUILD = "2026-12-12-r45";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -254,8 +254,8 @@ const Q = [
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
   { id:"taxes", type:"single", title:"Do you want a finance app to help you with your taxes?", hint:"Pick one, or add your own.",
-    descs:{ "Yes, I pay taxes and would like the app to help me manage them":"You're freelance, self-employed or FOP, and want help setting money aside for taxes.",
-            "No, I pay taxes myself but handle them elsewhere":"You're freelance, self-employed or FOP, and an accountant, spreadsheet or another app takes care of it.",
+    descs:{ "Yes, I pay taxes and would like the app to help me manage them":"You're freelance, self-employed or a private entrepreneur (FOP), and want help setting money aside for taxes.",
+            "No, I pay taxes myself but handle them elsewhere":"You're freelance, self-employed or a private entrepreneur (FOP), and an accountant, spreadsheet or another app takes care of it.",
             "No, my income already arrives after tax":"You get a net salary: your employer pays the tax before the money reaches you (gross vs net)." },
     options:["Yes, I pay taxes and would like the app to help me manage them","No, I pay taxes myself but handle them elsewhere","No, my income already arrives after tax","Not sure"], other:true },
 
