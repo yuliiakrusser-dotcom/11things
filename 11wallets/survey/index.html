@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r32";
+const BUILD = "2026-12-12-r33";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -251,6 +251,10 @@ const Q = [
   { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply, or add your own.",
     conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
+
+  { id:"taxes", type:"multi", title:"How do you handle taxes on your income?", hint:"Pick all that apply, or add your own.",
+    conflicts:{ "My income arrives after tax, I only track what's left":["I'd like the app to help me track or set aside taxes"], "I'd like the app to help me track or set aside taxes":["My income arrives after tax, I only track what's left"] },
+    options:["My income arrives after tax, I only track what's left","I pay taxes myself (self-employed, freelance, FOP…)","I'd like the app to help me track or set aside taxes","Different income sources have different tax rates","I pay taxes in more than one country (e.g. Ukraine and the EU)","Not sure"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
     rich:true,
