@@ -290,7 +290,7 @@ function render(){
       <p class="hint">You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. I really appreciate your help and support.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
-    html = `<div class="eyebrow"><b>${idx+1} of ${visibleQs().length}</b> · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()} · ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
+    html = `<div class="eyebrow"><b>Step ${idx+1} of ${visibleQs().length}</b> · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()} · ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
             <h2>${esc(q.title)}</h2>
             ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
 
