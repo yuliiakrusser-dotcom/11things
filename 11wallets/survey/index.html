@@ -80,14 +80,21 @@
     flex:none;width:26px;height:26px;border-radius:8px;background:var(--card-3);
     display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)
   }
-  .opt .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;flex:none;
-    background:var(--card-3);display:grid;place-items:center;transition:background .15s}
-  .opt .tick svg{opacity:0;transition:opacity .15s}
+  /* radio (one answer) */
+  .opt .tick{margin-left:auto;width:24px;height:24px;border-radius:50%;flex:none;
+    border:2px solid #5A5A5E;background:transparent;display:grid;place-items:center;transition:border-color .15s, background .15s}
+  .opt .tick::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime);transform:scale(0);transition:transform .15s}
+  .opt .tick svg{display:none}
   .opt.sel{background:var(--card-2)}
   .opt.sel .key{background:var(--lime);color:#000}
-  .opt.sel .tick{background:var(--lime)}
-  .opt.sel .tick svg{opacity:1}
+  .opt.sel .tick{border-color:var(--lime)}
+  .opt.sel .tick::after{transform:scale(1)}
+  /* checkbox (several answers) */
   .opt.multi .tick{border-radius:7px}
+  .opt.multi .tick::after{display:none}
+  .opt.multi .tick svg{display:block;opacity:0;transition:opacity .15s}
+  .opt.multi.sel .tick{background:var(--lime);border-color:var(--lime)}
+  .opt.multi.sel .tick svg{opacity:1}
 
   .other-input{margin-top:2px}
   input.field, textarea.field{
@@ -278,7 +285,7 @@ function render(){
       <p class="hint">Your answers are in. I'll write to you when 11 Wallets is ready to try.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
-    html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : (q.type==="multi" ? (q.max ? "up to "+q.max : "multiple choice") : "")}</div>
+    html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
             <h2>${esc(q.title)}</h2>
             ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
 
