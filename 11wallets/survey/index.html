@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r41";
+const BUILD = "2026-12-12-r42";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -252,7 +252,7 @@ const Q = [
     conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
-  { id:"taxes", type:"single", title:"Should a finance app help you with taxes?", hint:"Pick one, or add your own.",
+  { id:"taxes", type:"single", title:"Do you want a finance app to help you with your taxes?", hint:"Pick one, or add your own.",
     options:["Yes, I pay taxes and would like the app to help me manage them","No, I handle my taxes elsewhere","No, my income already arrives after tax","Not sure"], other:true },
 
   { id:"taxes_help", type:"multi", title:"How do you want a finance app to help you with your taxes?", hint:"Pick all that apply, or add your own.",
