@@ -218,7 +218,10 @@ const Q = [
     options:["Cash","One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Savings or investments"] },
 
   { id:"home_first", type:"single", title:"When you open a finance app, what do you want to see first?", hint:"Pick the one that matters most.",
-    options:["How much I can still spend","My total balance across accounts","My latest transactions","Where I spent too much","Where I could save more","Stats and charts for the month"] },
+    options:() => [
+      "How much I can still spend",
+      ...((answers.accounts_types||[]).some(x => x.startsWith("Several bank accounts")) ? ["All my accounts and their balances in one place"] : []),
+      "My latest transactions","Where I spent too much","Where I could save more","Stats and charts for the month"] },
 
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
     options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
@@ -268,7 +271,8 @@ function progress(){
 }
 
 function optionsList(q){
-  const opts = q.other ? [...q.options, "Other"] : q.options;
+  const base = typeof q.options === "function" ? q.options() : q.options;
+  const opts = q.other ? [...base, "Other"] : base;
   return opts;
 }
 
@@ -305,6 +309,7 @@ function render(){
 
     if(q.type==="single" || q.type==="multi"){
       const multi = q.type==="multi";
+      if(!multi && answers[q.id] && !optionsList(q).includes(answers[q.id])) delete answers[q.id];
       const cur = answers[q.id] || (multi ? [] : null);
       html += `<div class="opts">` + optionsList(q).map((o,k) => {
         const sel = multi ? cur.includes(o) : cur===o;
