@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#000000">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<title>Money survey</title>
+<title>Finance app survey</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   /* ============ CONFIG lives in the script below (ENDPOINT) ============ */
   :root{
@@ -201,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r24";
+const BUILD = "2026-12-12-r25";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -488,7 +490,7 @@ async function submit(){
     return;
   }
   try{
-    const body = Object.assign({ _subject: "Money survey — new response", _template: "table", _captcha: "false" }, data);
+    const body = Object.assign({ _subject: "Finance app survey — new response", _template: "table", _captcha: "false" }, data);
     const res = await fetch(ENDPOINT, { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
     if(!res.ok) throw new Error(res.status);
   }catch(e){
