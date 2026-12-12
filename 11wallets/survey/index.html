@@ -233,7 +233,7 @@ const Q = [
   { id:"country", type:"text", title:"Where do you live?", hint:"Country or city. Optional.", optional:true,
     placeholder:"e.g. France" },
 
-  { id:"email", type:"email", title:"Last one — your email", hint:"So I can send you early access to 11 Wallets. No spam, ever.",
+  { id:"email", type:"email", title:"Last one — your email", hint:"So I can reach out with a follow-up question if needed, get to know you a little better, and send you a discount when the app launches. No spam, ever.",
     placeholder:"name@email.com" },
 
   { id:"done", type:"done" }
@@ -278,11 +278,11 @@ function render(){
     html = `
       <div class="hero-orbs" aria-hidden="true">
         <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
-        <div class="eleven">11 Wallets</div>
+        <div class="eleven">11 Things</div>
       </div>
       <div class="eyebrow"><b>●</b> 3 minutes · ${realQs.length} questions</div>
       <h1>How do you handle your money?</h1>
-      <p class="hint">I'm designing <b style="color:#fff;font-weight:600">11 Wallets</b>, a calm finance app from the 11 Things family. Your answers will shape what it becomes. There are no right or wrong answers.</p>`;
+      <p class="hint">I'm designing a calm finance app from the <b style="color:#fff;font-weight:600">11 Things</b> family. Your answers will shape what it becomes. There are no right or wrong answers.</p>`;
     nextBtn.textContent = "Start";
   } else if(q.type==="done"){
     html = `
@@ -290,7 +290,7 @@ function render(){
         <div class="orb o1" style="left:0;top:0;width:120px;height:120px"></div>
       </div>
       <h1>Thank you!</h1>
-      <p class="hint">Your answers are in. I'll write to you when 11 Wallets is ready to try.</p>
+      <p class="hint">Your answers are in. I'll be in touch with your discount when the app is ready.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
     html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
@@ -321,7 +321,7 @@ function render(){
                  placeholder="${esc(q.placeholder||"")}" value="${esc(answers[q.id]||"")}">`;
       if(q.type==="email"){
         html += `<label class="consent"><input type="checkbox" id="consent" ${answers.consent!==false?"checked":""}>
-                 <span>Yes, email me about the 11 Wallets beta. I can unsubscribe anytime.</span></label>`;
+                 <span>Yes, you can email me follow-up questions and my launch discount. I can unsubscribe anytime.</span></label>`;
       }
     } else if(q.type==="longtext"){
       html += `<textarea class="field" id="txt" placeholder="${esc(q.placeholder||"")}">${esc(answers[q.id]||"")}</textarea>`;
