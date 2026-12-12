@@ -200,7 +200,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r16";
+const BUILD = "2026-12-12-r17";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -240,9 +240,9 @@ const Q = [
   { id:"apps_dislike", type:"multi", title:"What don't you like, or would improve?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["Adding every spending takes too long","Too many categories","Hard to understand or use","The visual design could be better","Sync errors or wrong categories","Too expensive","Nothing, I like them"], other:true },
 
-  { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply.",
+  { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply, or add your own.",
     conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
-    options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"] },
+    options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?",
     options:["Account is my bank or card, wallet is a spending category","Account is my bank or card, wallet is my cash","Both mean the same: a place where my money is","Wallet is a savings pot or goal","Not sure"] },
