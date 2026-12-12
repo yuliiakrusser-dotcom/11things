@@ -63,6 +63,8 @@
   .o2{--c:var(--lime);width:58px;height:58px;left:132px;top:62px}
   .o3{--c:#7FA8FF;width:74px;height:74px;right:70px;top:16px}
   .o4{--c:#F2F2F7;width:40px;height:40px;right:28px;top:94px}
+  .trio{display:flex;gap:14px;margin:0 0 30px}
+  .trio .orb{position:relative;width:84px;height:84px;flex:none}
   .hero-orbs .eleven{position:absolute;left:20px;bottom:14px;font-size:13px;color:var(--muted)}
 
   /* options */
@@ -171,7 +173,7 @@
    Paste your Google Apps Script Web App URL here (see setup notes).
    While it is empty, the survey runs in preview mode and saves nothing.
    ===================================================================== */
-const ENDPOINT = "";
+const ENDPOINT = "https://formsubmit.co/ajax/yuliia.krusser@gmail.com";
 
 const NO_APP = ["Only my bank's app","No, I don't use any"];
 const noApps = () => { const a = answers.apps_used || []; return a.length===0 || a.every(x => NO_APP.includes(x)); };
@@ -276,9 +278,8 @@ function render(){
 
   if(q.type==="intro"){
     html = `
-      <div class="hero-orbs" aria-hidden="true">
-        <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
-        <div class="eleven">11 Things</div>
+      <div class="trio" aria-hidden="true">
+        <div class="orb" style="--c:var(--pink)"></div><div class="orb" style="--c:var(--lime)"></div><div class="orb" style="--c:#B69CFF"></div>
       </div>
       <div class="eyebrow"><b>●</b> 3 minutes · ${realQs.length} questions</div>
       <h1>How do you handle your money?</h1>
@@ -435,11 +436,18 @@ async function submit(){
     return;
   }
   try{
-    await fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    const body = Object.assign({ _subject: "11 Things money survey — new response", _template: "table", _captcha: "false" }, data);
+    const res = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
+    if(!res.ok) throw new Error(res.status);
     status.innerHTML = "<b>●</b> Answers saved";
   }catch(e){
-    status.innerHTML = "Couldn't send — please check your connection";
+    status.innerHTML = "Couldn't send — please check your connection and try again";
     sent = false;
+    const retry = document.createElement("button");
+    retry.className = "btn primary"; retry.style.marginTop = "16px"; retry.style.width = "100%";
+    retry.textContent = "Try again";
+    retry.onclick = () => { retry.remove(); status.textContent = "Sending…"; submit(); };
+    status.after(retry);
   }
 }
 
