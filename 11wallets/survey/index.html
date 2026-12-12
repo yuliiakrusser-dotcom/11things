@@ -177,41 +177,26 @@
    ===================================================================== */
 const ENDPOINT = "https://formsubmit.co/ajax/yuliia.krusser@gmail.com";
 
-const NO_APP = ["Only my bank's app","No, I don't use any"];
+const NO_APP = ["Only my bank's app","A spreadsheet or notes","In my head","I don't track it"];
 const noApps = () => { const a = answers.apps_used || []; return a.length===0 || a.every(x => NO_APP.includes(x)); };
 
 const Q = [
   { id:"intro", type:"intro" },
 
-  { id:"track_method", type:"multi", title:"How do you keep track of your money today?", hint:"Pick all that apply.",
-    options:["Only my banking app","A spreadsheet (Excel, Numbers, Notion…)","A finance / budgeting app","Notes or paper","In my head","I don't really track it"] },
+  { id:"apps_used", type:"multi", title:"How do you keep track of your money?", hint:"Pick everything you use or have used.",
+    options:["Revolut","Monobank","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy","Only my bank's app","A spreadsheet or notes","In my head","I don't track it"], other:true },
 
-  { id:"apps_used", type:"multi", title:"Do you use any finance or budgeting apps?", hint:"Pick all you've used, now or before.",
-    options:["Revolut","Monobank","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy","Only my bank's app","No, I don't use any"], other:true },
-
-  { id:"apps_status", type:"single", title:"Are you still using them?", skipIf: noApps,
-    options:["Yes, and I'm happy with it","Yes, but I'm not fully happy","I stopped using them"] },
-
-  { id:"apps_like", type:"multi", title:"What do you like about those apps?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+  { id:"apps_like", type:"multi", title:"What do you like about the apps you use?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["Quick to add a spending","Automatic bank sync","Clear charts and stats","Budgets and limits","Savings goals","Nice design","Several currencies","Sharing with a partner","Helpful reminders and tips","Free or good price"], other:true },
 
   { id:"apps_dislike", type:"multi", title:"What don't you like about them?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["Entering every spending is tedious","Too many categories to manage","I don't want to connect my bank","Sync errors or wrong categories","Too expensive","Notifications make me feel guilty","Confusing or ugly","Doesn't support my bank or currency","Missing something I need","Nothing, I like them"], other:true },
 
-  { id:"accounts_count", type:"single", title:"How many accounts or cards do you use regularly?", hint:"Count cash too.",
-    options:["1","2–3","4–5","6 or more"] },
-
   { id:"accounts_types", type:"multi", title:"What do you have?", hint:"Pick all that apply.",
     options:["Cash","Bank debit card","Neobank (Revolut, Monobank, N26…)","Credit card","Savings account","Investments or crypto","Money in more than one currency"] },
 
-  { id:"income_type", type:"multi", title:"How does your income usually arrive?", hint:"Pick all that apply.",
-    options:["Fixed salary, same amount each month","Salary plus extras","Irregular — freelance or projects","Mixed — several sources","Allowance / support from family","Prefer not to say"] },
-
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
     options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
-
-  { id:"log_frequency", type:"single", title:"How often would you realistically log a spending by hand?",
-    options:["Right after each purchase","Once a day","A few times a week","Once a week","Only if it's automatic"] },
 
   { id:"plan_style", type:"multi", title:"How would you like to plan your spending?", hint:"Pick all that apply.",
     options:["A % of income for each category (like 50/30/20)","A fixed monthly limit per category","Save first, spend the rest freely","Just see where my money goes","I don't want a plan"] },
@@ -225,17 +210,8 @@ const Q = [
   { id:"daily_drivers", type:"multi", max:3, title:"What would make you open a finance app every day?", hint:"Pick up to 3.",
     options:["Adding a spending in under 5 seconds","Beautiful, calm design","Home screen widgets","A weekly recap","Savings goals","Smart tips and insights","Sharing with a partner","Automatic bank import"], other:true },
 
-  { id:"design_importance", type:"scale", title:"How important is beautiful design in a finance app?",
-    low:"Not at all", high:"Very important" },
-
   { id:"wish", type:"longtext", title:"What's one thing you wish a finance app did for you?", hint:"Optional — anything goes.", optional:true,
     placeholder:"Type your answer…" },
-
-  { id:"age_range", type:"single", title:"Your age range", hint:"Optional.", optional:true,
-    options:["Under 18","18–24","25–34","35–44","45–54","55+"] },
-
-  { id:"country", type:"text", title:"Where do you live?", hint:"Country or city. Optional.", optional:true,
-    placeholder:"e.g. France" },
 
   { id:"email", type:"email", title:"Last one — your email", hint:"So I can reach out with a follow-up question if needed, get to know you a little better, and send you a discount when the app launches. No spam, ever.",
     placeholder:"name@email.com" },
@@ -284,7 +260,7 @@ function render(){
       <div class="trio" aria-hidden="true">
         <div class="orb" style="--c:var(--pink)"></div><div class="orb" style="--c:var(--lime)"></div>
       </div>
-      <div class="eyebrow"><b>●</b> 3 minutes · ${realQs.length} questions</div>
+      <div class="eyebrow"><b>●</b> 2 minutes · about 10 questions</div>
       <h1>How do you handle your money?</h1>
       <p class="hint">I'm designing a calm finance app, and your answers will shape what it becomes. There are no right or wrong answers.</p>`;
     nextBtn.textContent = "Start";
@@ -373,12 +349,12 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
+    const exclusive = /^(I don't track it|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
-        cur = cur.filter(x => !/^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
+        cur = cur.filter(x => !/^(I don't track it|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
