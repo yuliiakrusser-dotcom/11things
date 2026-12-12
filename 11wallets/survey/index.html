@@ -155,8 +155,8 @@
   .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
   .btn.ghost{background:var(--card);color:var(--text);width:56px;height:56px;padding:0;flex:none;border-radius:50%;display:grid;place-items:center}
   .btn.primary{height:56px;padding-top:0;padding-bottom:0}
-  .bar.intro{justify-content:center}
-  .bar.intro .btn.primary{margin:0 auto;padding:0 44px}
+  .bar.intro{justify-content:flex-end}
+  .bar.intro .btn.primary{margin:0 0 0 auto;padding:0 44px}
   .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
   @media (hover:none){.enter-hint{display:none}}
 
@@ -167,6 +167,8 @@
   @media (min-width:820px){
     #stage,.screen,.top-inner,.steps,.bar-wrap{max-width:760px}
     .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .bar.intro{justify-content:center}
+    .bar.intro .btn.primary{margin:0 auto}
   }
 </style>
 </head>
@@ -196,7 +198,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r5";
+const BUILD = "2026-12-12-r6";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
