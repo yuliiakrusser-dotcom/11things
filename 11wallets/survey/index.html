@@ -210,7 +210,10 @@ const Q = [
     options:["Adding every spending takes too long","Too many categories","Hard to understand or use","The visual design could be better","Sync errors or wrong categories","Too expensive","Nothing, I like them"], other:true },
 
   { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply.",
-    options:["Cash","Bank card","Neobank (Revolut, N26…)","Credit card","Savings or investments","Money in more than one currency"] },
+    options:["Cash","Debit card","Neobank (Revolut, N26…)","Credit card","Savings or investments"] },
+
+  { id:"currencies", type:"single", title:"Do you use more than one currency?",
+    options:["Yes, regularly","Sometimes, when I travel","No, just one"] },
 
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
     options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
