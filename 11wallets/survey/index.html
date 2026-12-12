@@ -211,7 +211,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r51";
+const BUILD = "2026-12-12-r52";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -273,7 +273,7 @@ const Q = [
 
   { id:"taxes_details", type:"multi", title:"Which of these apply to you?", hint:"Pick all that apply.",
     skipIf: () => answers.taxes !== "Yes, I pay taxes myself and would like the app to help me manage them",
-    options:["I earn in more than one currency","I pay taxes in more than one country","I pay VAT","None, my taxes are simple"], other:true },
+    options:["I earn in more than one currency","I pay taxes in more than one country","I pay VAT","None of these"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
     rich:true,
@@ -451,13 +451,13 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(None, my taxes are simple|I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
+    const exclusive = /^(None of these|I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
         if(q.conflicts && q.conflicts[v]) cur = cur.filter(x => !q.conflicts[v].includes(x));
-        cur = cur.filter(x => !/^(None, my taxes are simple|I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
+        cur = cur.filter(x => !/^(None of these|I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
