@@ -125,7 +125,7 @@
   }
   .btn:active{transform:scale(.98)}
   .btn.primary{flex:1;background:var(--text);color:#000}
-  .btn.primary[disabled]{opacity:.35;cursor:default}
+  .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
   .btn.ghost{background:var(--card);color:var(--text);width:54px;padding:16px 0;display:grid;place-items:center}
   .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
   @media (hover:none){.enter-hint{display:none}}
@@ -184,7 +184,7 @@ const Q = [
   { id:"income_type", type:"multi", title:"How does your income usually arrive?", hint:"Pick all that apply.",
     options:["Fixed salary, same amount each month","Salary plus extras","Irregular — freelance or projects","Mixed — several sources","Allowance / support from family","Prefer not to say"] },
 
-  { id:"frustrations", type:"multi", max:3, title:"What frustrates you most about your money?", hint:"Pick up to 3.",
+  { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
     options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
 
   { id:"quit_reasons", type:"multi", title:"If you stopped using a finance app, why?", hint:"Pick all that apply.",
