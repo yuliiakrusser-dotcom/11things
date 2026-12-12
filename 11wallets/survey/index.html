@@ -135,6 +135,7 @@
   .sbar{position:fixed;right:5px;top:52px;bottom:96px;width:5px;border-radius:4px;background:rgba(255,255,255,.08);z-index:6;opacity:0;transition:opacity .25s;pointer-events:none}
   .sbar.on{opacity:1}
   .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.7)}
+  .opt b.hl{font-weight:700;color:#fff}
   .err{color:var(--pink);font-size:14px;margin-top:12px;min-height:18px}
 
   /* bottom bar */
@@ -200,7 +201,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r17";
+const BUILD = "2026-12-12-r18";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -245,7 +246,8 @@ const Q = [
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?",
-    options:["Account is my bank or card, wallet is a spending category","Account is my bank or card, wallet is my cash","Both mean the same: a place where my money is","Wallet is a savings pot or goal","Not sure"] },
+    rich:true,
+    options:["Account is my bank or card. Wallet is a spending category.","Account is my bank or card. Wallet is my cash.","Account and wallet mean the same: a place where my money is.","Wallet is a savings pot or goal.","Not sure"] },
 
   { id:"home_first", type:"multi", max:3, title:"When you open a finance app, what do you want to see first?", hint:"Pick up to 3 that matter most.",
     options:() => [
@@ -343,7 +345,7 @@ function render(){
       html += `<div class="opts">` + optionsList(q).map((o,k) => {
         const sel = multi ? cur.includes(o) : cur===o;
         return `<button class="opt ${multi?"multi":""} ${sel?"sel":""}" data-v="${esc(o)}">
-                  <span class="key">${String.fromCharCode(65+k)}</span><span>${esc(o)}</span>
+                  <span class="key">${String.fromCharCode(65+k)}</span><span>${q.rich ? esc(o).replace(/\. (?=\S)/g, ".<br>").replace(/\b(Account|Wallet|wallet)\b/g, '<b class="hl">$1</b>') : esc(o)}</span>
                   <span class="tick">${tickSVG}</span></button>`;
       }).join("") + `</div>`;
       if(q.other){
