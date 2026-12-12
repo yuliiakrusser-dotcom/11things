@@ -64,6 +64,17 @@
   h1{font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:700;margin-bottom:12px}
   h2{font-size:26px;line-height:1.18;letter-spacing:-.5px;font-weight:650;margin-bottom:8px}
   .hint{font-size:15px;color:var(--muted);line-height:1.45;margin-bottom:22px}
+  .privacy{margin:-8px 0 22px;font-size:13px;color:var(--muted);line-height:1.45}
+  .privacy summary{cursor:pointer;color:var(--text);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+  .privacy summary::-webkit-details-marker{display:none}
+  .privacy summary::after{content:"+";color:var(--lime);font-size:16px}
+  .privacy[open] summary::after{content:"–"}
+  .privacy ul{margin:8px 0 0;padding:14px 16px 14px 30px;background:var(--card);border-radius:18px}
+  .privacy li{margin-bottom:8px}
+  .privacy li:last-child{margin-bottom:0}
+  .privacy b{color:var(--text);font-weight:600}
+  .privacy .addr{color:var(--lime);overflow-wrap:anywhere}
+  .fine{font-size:12px;color:var(--muted);line-height:1.4;margin-top:10px}
 
   /* hero */
   .hero-orbs{position:relative;height:150px;margin:0 0 26px;border-radius:var(--radius);background:var(--card);overflow:hidden}
@@ -353,7 +364,16 @@ function render(){
       <div class="eyebrow"><b>●</b> About 2 minutes</div>
       <h1>How do you handle your money?</h1>
       <p class="hint">I'm designing a calm finance app, and your answers will shape what it becomes. There are no right or wrong answers.</p>
-      <p class="hint" style="font-size:13px;margin-top:-10px">Your answers are anonymous. I only see your approximate city and country, plus your email if you choose to share it.</p>`;
+      <p class="hint" style="font-size:13px;margin-top:-10px">Your answers stay private: only I see them. Along with your answers I see your approximate city and country, plus your name and email only if you choose to share them.</p>
+      <details class="privacy">
+        <summary>How I handle your data</summary>
+        <ul>
+          <li><b>What I collect:</b> your answers, your approximate city, region and country (worked out from your internet connection, not GPS), your time zone and device language, and your name and email only if you leave them.</li>
+          <li><b>Why:</b> to design the app, and, if you leave your email, to send your launch discount and early access. If you keep the box ticked, I may also email you one follow-up question.</li>
+          <li><b>Who sees it:</b> only me. Your answers are sent to me through the form service Web3Forms, and your approximate location is looked up with ipwho.is. I don't sell or share your data.</li>
+          <li><b>Your choice:</b> nothing is sent until you finish, so you can stop anytime by closing the page, and the email is optional. To see or delete your answers, write to <span class="addr">yuliia.krusser@gmail.com</span>.</li>
+        </ul>
+      </details>`;
     nextBtn.textContent = "Start";
   } else if(q.type==="done"){
     html = `
@@ -398,7 +418,8 @@ function render(){
                  placeholder="${esc(q.placeholder||"")}" value="${esc(answers[q.id]||"")}">`;
       if(q.type==="email"){
         html += `<label class="consent"><input type="checkbox" id="consent" ${answers.consent!==false?"checked":""}>
-                 <span>I'm open to a follow-up question by email.</span></label>`;
+                 <span>I'm open to a follow-up question by email.</span></label>
+                 <p class="fine">I'll only use your email for the launch discount, early access and, if ticked, one follow-up question. No spam, and you can ask me to delete it anytime.</p>`;
       }
     } else if(q.type==="longtext"){
       html += `<textarea class="field" id="txt" placeholder="${esc(q.placeholder||"")}">${esc(answers[q.id]||"")}</textarea>`;
