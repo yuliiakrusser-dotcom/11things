@@ -209,11 +209,11 @@ const Q = [
   { id:"log_frequency", type:"single", title:"How often would you realistically log a spending by hand?",
     options:["Right after each purchase","Once a day","A few times a week","Once a week","Only if it's automatic"] },
 
-  { id:"plan_style", type:"single", title:"How would you like to plan your spending?",
+  { id:"plan_style", type:"multi", title:"How would you like to plan your spending?", hint:"Pick all that apply.",
     options:["A % of income for each category (like 50/30/20)","A fixed monthly limit per category","Save first, spend the rest freely","Just see where my money goes","I don't want a plan"] },
 
   { id:"category_count", type:"single", title:"How many spending categories feel right to you?",
-    options:["3–5","6–10","Around 11","12–20","As many as I need"] },
+    options:["Up to 5","6–10","11–15","More than 15","As many as I need","I don't use categories"] },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what does “wallet” mean to you?",
     options:["A card or bank account","A spending category (like Food or Home)","A savings pot or goal","Cash only","Not sure"] },
@@ -254,12 +254,14 @@ const realQs = Q.filter(q => !["intro","done"].includes(q.type));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tickSVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+function visibleQs(){ return realQs.filter(x => !(x.skipIf && x.skipIf())); }
 function progress(){
   const q = Q[i];
-  const idx = realQs.indexOf(q);
-  const pct = q.type==="done" ? 100 : q.type==="intro" ? 0 : (idx / realQs.length) * 100;
+  const vis = visibleQs();
+  const idx = vis.indexOf(q);
+  const pct = q.type==="done" ? 100 : q.type==="intro" ? 0 : (idx / vis.length) * 100;
   document.getElementById("prog").style.width = pct + "%";
-  document.getElementById("count").textContent = idx >= 0 ? `${idx+1}/${realQs.length}` : "";
+  document.getElementById("count").textContent = idx >= 0 ? `${idx+1}/${vis.length}` : "";
 }
 
 function optionsList(q){
@@ -273,7 +275,7 @@ function render(){
   backBtn.style.visibility = (i===0 || q.type==="done") ? "hidden" : "visible";
   bottom.style.display = q.type==="done" ? "none" : "flex";
   let html = "";
-  const idx = realQs.indexOf(q);
+  const idx = visibleQs().indexOf(q);
 
   if(q.type==="intro"){
     html = `
@@ -370,12 +372,12 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say)$/.test(v);
+    const exclusive = /^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
-        cur = cur.filter(x => !/^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say)$/.test(x));
+        cur = cur.filter(x => !/^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
