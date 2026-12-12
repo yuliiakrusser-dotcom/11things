@@ -211,7 +211,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r54";
+const BUILD = "2026-12-12-r55";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -281,7 +281,7 @@ const Q = [
 
   { id:"home_first", type:"multi", max:3, title:"When you open a finance app, what do you want to see first?", hint:"Pick up to 3 that matter most, or add your own.",
     options:() => [
-      (answers.accounts_types||[]).some(x => x.startsWith("Several bank accounts")) ? "All my accounts and their balances in one place" : "My balance",
+      ...((answers.accounts_types||[]).some(x => x.startsWith("Several bank accounts")) ? ["My total balance across all my accounts","Each of my accounts and its balance"] : ["My balance"]),
       "My latest transactions","How much I can still spend, and where I overspent","Where I could save more","Stats and charts for the month"], other:true },
 
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
