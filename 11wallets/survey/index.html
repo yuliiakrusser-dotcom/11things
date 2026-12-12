@@ -502,7 +502,7 @@ function payload(){
     let a = answers[q.id];
     if(Array.isArray(a)) a = a.map(x => x==="Other" && others[q.id] ? "Other: "+others[q.id] : x).join("; ");
     else if(a==="Other" && others[q.id]) a = "Other: " + others[q.id];
-    if(q.skipIf && q.skipIf()) a = "Skipped — no finance app";
+    if(q.skipIf && q.skipIf()) a = ({ why_no_tracking:"Skipped — they track their finances", taxes_help:"Skipped — doesn't want tax help", taxes_details:"Skipped — doesn't want tax help" })[q.id] || "Skipped — no finance app";
     p[q.id] = a===undefined || a===null ? "" : a;
   });
   p.name = (answers.name||"").trim();
