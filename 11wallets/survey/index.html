@@ -201,7 +201,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r21";
+const BUILD = "2026-12-12-r22";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -331,7 +331,7 @@ function render(){
       </div>
       <h1>Thank you!</h1>
       <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
-      <div class="summary-chip" id="status">Sending…</div>`;
+      <div class="summary-chip" id="status" style="display:none"></div>`;
   } else {
     html = `<div class="eyebrow">${q.optional ? "Optional" : q.type==="multi" ? (q.max ? "Choose up to "+q.max : "Choose one or multiple") : q.type==="single" ? "Choose one" : ""}</div>
             <h2>${esc(q.title)}</h2>
@@ -489,16 +489,16 @@ async function submit(){
   }
   try{
     const body = Object.assign({ _subject: "Money survey — new response", _template: "table", _captcha: "false" }, data);
-    const res = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
+    const res = await fetch(ENDPOINT, { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
     if(!res.ok) throw new Error(res.status);
-    status.innerHTML = "<b>●</b> Answers saved";
   }catch(e){
-    status.innerHTML = "Couldn't send — please check your connection and try again";
     sent = false;
+    status.style.display = "";
+    status.textContent = "Your answers didn't send. Check your connection.";
     const retry = document.createElement("button");
-    retry.className = "btn primary"; retry.style.marginTop = "16px"; retry.style.width = "100%";
+    retry.className = "btn primary"; retry.style.marginTop = "16px";
     retry.textContent = "Try again";
-    retry.onclick = () => { retry.remove(); status.textContent = "Sending…"; submit(); };
+    retry.onclick = () => { retry.remove(); status.style.display = "none"; submit(); };
     status.after(retry);
   }
 }
