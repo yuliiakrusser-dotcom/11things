@@ -169,7 +169,7 @@ const ENDPOINT = "";
 const Q = [
   { id:"intro", type:"intro" },
 
-  { id:"track_method", type:"single", title:"How do you keep track of your money today?",
+  { id:"track_method", type:"multi", title:"How do you keep track of your money today?", hint:"Pick all that apply.",
     options:["Only my banking app","A spreadsheet (Excel, Numbers, Notion…)","A finance / budgeting app","Notes or paper","In my head","I don't really track it"] },
 
   { id:"apps_used", type:"multi", title:"Which finance apps have you used?", hint:"Pick all that apply.",
@@ -181,7 +181,7 @@ const Q = [
   { id:"accounts_types", type:"multi", title:"What do you have?", hint:"Pick all that apply.",
     options:["Cash","Bank debit card","Neobank (Revolut, Monobank, N26…)","Credit card","Savings account","Investments or crypto","Money in more than one currency"] },
 
-  { id:"income_type", type:"single", title:"How does your income usually arrive?",
+  { id:"income_type", type:"multi", title:"How does your income usually arrive?", hint:"Pick all that apply.",
     options:["Fixed salary, same amount each month","Salary plus extras","Irregular — freelance or projects","Mixed — several sources","Allowance / support from family","Prefer not to say"] },
 
   { id:"frustrations", type:"multi", max:3, title:"What frustrates you most about your money?", hint:"Pick up to 3.",
@@ -354,12 +354,12 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(None of these|I've never used one)$/.test(v);
+    const exclusive = /^(None of these|I've never used one|I don't really track it|Prefer not to say)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
-        cur = cur.filter(x => !/^(None of these|I've never used one)$/.test(x));
+        cur = cur.filter(x => !/^(None of these|I've never used one|I don't really track it|Prefer not to say)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
@@ -376,7 +376,6 @@ function choose(q, raw){
     const w = document.getElementById("otherWrap");
     if(w){ const on = v==="Other"; w.style.display = on?"":"none"; if(on){ document.getElementById("otherInput").focus(); updateNext(); return; } }
     updateNext();
-    setTimeout(() => go(1), 320); // Typeform-style auto-advance
   }
 }
 
