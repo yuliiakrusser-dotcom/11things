@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r25";
+const BUILD = "2026-12-12-r26";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -224,7 +224,8 @@ const BUILD = "2026-12-12-r25";
    Paste your Google Apps Script Web App URL here (see setup notes).
    While it is empty, the survey runs in preview mode and saves nothing.
    ===================================================================== */
-const ENDPOINT = "https://formsubmit.co/ajax/48e1769b5cadbbcda7d233263cda278a";
+const ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = "0769e060-a763-4b68-9601-b2cd306e1eaa";
 
 const noApps = () => !(answers.track_with || []).includes("A finance or budgeting app");
 
@@ -490,9 +491,10 @@ async function submit(){
     return;
   }
   try{
-    const body = Object.assign({ _subject: "Finance app survey — new response", _template: "table", _captcha: "false" }, data);
+    const body = Object.assign({ access_key: ACCESS_KEY, subject: "Finance app survey — new response", from_name: "Finance app survey" }, data);
     const res = await fetch(ENDPOINT, { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
-    if(!res.ok) throw new Error(res.status);
+    const out = await res.json().catch(() => ({}));
+    if(!res.ok || out.success === false) throw new Error(out.message || res.status);
   }catch(e){
     sent = false;
     status.style.display = "";
