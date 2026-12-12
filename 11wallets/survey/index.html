@@ -200,7 +200,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r15";
+const BUILD = "2026-12-12-r16";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -253,7 +253,7 @@ const Q = [
       "My latest transactions","How much I can still spend, and where I overspent","Where I could save more"] },
 
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
-    options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
+    options:["I don't know where my money goes","Small everyday spending (coffee, snacks, taxis) adds up to a lot","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
 
   { id:"plan_style", type:"multi", title:"How would you like to plan your spending?", hint:"Pick all that apply.",
     options:["A % of income for each category (like 50/30/20)","A fixed monthly limit per category","Save first, spend the rest freely","Just see where my money goes","I don't want a plan"] },
