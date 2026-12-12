@@ -139,6 +139,13 @@
   .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.7)}
   .opt b.hl{font-weight:700;color:#fff}
   .opt small.desc{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--muted)}
+  .modal-bg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal{width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:24px}
+  .modal h3{font-size:20px;font-weight:650;margin-bottom:8px}
+  .modal p{font-size:15px;color:var(--muted);line-height:1.45;margin-bottom:20px}
+  .modal .row{display:flex;gap:10px}
+  .modal .row .btn{flex:1;height:52px;padding:0;margin:0}
+  .modal .btn.sec{background:var(--card-2);color:var(--text)}
   .err{color:var(--pink);font-size:14px;margin-top:12px;min-height:18px}
 
   /* bottom bar */
@@ -204,7 +211,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r49";
+const BUILD = "2026-12-12-r50";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -404,6 +411,7 @@ function render(){
   bind(q);
   updateNext();
   if(q.type==="done") submit();
+  saveProgress();
   setTimeout(updateScrollbar, 60); setTimeout(updateScrollbar, 500);
 }
 
@@ -415,6 +423,7 @@ function hasAnswer(q){
 }
 
 function updateNext(){
+  saveProgress();
   const q = Q[i];
   if(["intro","done"].includes(q.type)){ nextBtn.disabled=false; return; }
   if(q.optional){ nextBtn.disabled=false; nextBtn.textContent = q.type==="email" ? (hasAnswer(q) ? "Send answers" : "Skip and send") : (hasAnswer(q) ? "Next" : "Skip"); return; }
@@ -563,7 +572,38 @@ function updateScrollbar(){
 window.addEventListener("scroll", updateScrollbar, {passive:true});
 window.addEventListener("resize", updateScrollbar);
 
+/* Save progress; offer to resume after a reload; warn before leaving mid-survey */
+const SAVE_KEY = "finance_survey_progress";
+function saveProgress(){
+  try{
+    if(Q[i].type==="done"){ localStorage.removeItem(SAVE_KEY); return; }
+    if(i===0) return;
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ i, answers, others, t: Date.now() }));
+  }catch(e){}
+}
+function inProgress(){ return i > 0 && Q[i].type !== "done"; }
+window.addEventListener("beforeunload", e => { if(inProgress()){ e.preventDefault(); e.returnValue = ""; } });
+function offerResume(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); }catch(e){}
+  if(!saved || !saved.i || saved.i >= Q.length-1 || Date.now() - saved.t > 7*24*3600*1000) return;
+  const bg = document.createElement("div");
+  bg.className = "modal-bg";
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true">
+      <h3>Continue where you left off?</h3>
+      <p>Your answers so far are saved on this device.</p>
+      <div class="row"><button class="btn sec" id="mStart">Start over</button><button class="btn primary" id="mCont">Continue</button></div>
+    </div>`;
+  document.body.appendChild(bg);
+  bg.querySelector("#mCont").onclick = () => {
+    Object.assign(answers, saved.answers || {}); Object.assign(others, saved.others || {});
+    i = Math.min(saved.i, Q.length-2); bg.remove(); render();
+  };
+  bg.querySelector("#mStart").onclick = () => { try{ localStorage.removeItem(SAVE_KEY); }catch(e){} bg.remove(); };
+}
+
 render();
+offerResume();
 </script>
 </body>
 </html>
