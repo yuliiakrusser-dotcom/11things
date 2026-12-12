@@ -430,7 +430,8 @@ async function submit(){
   const data = payload();
   if(!ENDPOINT){
     console.log("Preview mode — would send:", data);
-    status.innerHTML = "Preview mode · <b>not saved</b>";
+    if(location.search.includes("preview")) status.innerHTML = "Preview mode · <b>not saved</b>";
+    else status.remove();
     return;
   }
   try{
