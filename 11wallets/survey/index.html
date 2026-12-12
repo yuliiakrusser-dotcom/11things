@@ -200,7 +200,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r9";
+const BUILD = "2026-12-12-r10";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -242,9 +242,9 @@ const Q = [
 
   { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply.",
     conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
-    options:["Cash","One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Savings or investments"] },
+    options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"] },
 
-  { id:"home_first", type:"single", title:"When you open a finance app, what do you want to see first?", hint:"Pick the one that matters most.",
+  { id:"home_first", type:"multi", max:3, title:"When you open a finance app, what do you want to see first?", hint:"Pick up to 3 that matter most.",
     options:() => [
       "How much I can still spend",
       ...((answers.accounts_types||[]).some(x => x.startsWith("Several bank accounts")) ? ["All my accounts and their balances in one place"] : []),
@@ -339,6 +339,7 @@ function render(){
     if(q.type==="single" || q.type==="multi"){
       const multi = q.type==="multi";
       if(!multi && answers[q.id] && !optionsList(q).includes(answers[q.id])) delete answers[q.id];
+      if(multi && Array.isArray(answers[q.id])) answers[q.id] = answers[q.id].filter(x => optionsList(q).includes(x));
       const cur = answers[q.id] || (multi ? [] : null);
       html += `<div class="opts">` + optionsList(q).map((o,k) => {
         const sel = multi ? cur.includes(o) : cur===o;
