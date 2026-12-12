@@ -287,7 +287,7 @@ function render(){
         <div class="orb o1" style="left:0;top:0;width:120px;height:120px"></div>
       </div>
       <h1>Thank you!</h1>
-      <p class="hint">Your answers are in. I'll be in touch with your discount when the app is ready.</p>
+      <p class="hint">You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. I really appreciate your help and support.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
     html = `<div class="eyebrow"><b>${idx+1}</b> → ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""} · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()}</div>
