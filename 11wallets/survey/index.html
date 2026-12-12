@@ -204,7 +204,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r48";
+const BUILD = "2026-12-12-r49";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -254,8 +254,8 @@ const Q = [
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
   { id:"taxes", type:"single", title:"Do you want a finance app to help you with your taxes?", hint:"Pick one, or add your own.",
-    descs:{ "Yes, I pay taxes myself and would like the app to help me manage them":"You're freelance or self-employed, and want help setting money aside for taxes.",
-            "No, I pay taxes but handle them elsewhere":"You're freelance or self-employed, and an accountant, spreadsheet or another app takes care of it.",
+    descs:{ "Yes, I pay taxes myself and would like the app to help me manage them":"You're freelance, self-employed or run a business, and want help setting money aside for taxes.",
+            "No, I pay taxes but handle them elsewhere":"You're freelance, self-employed or run a business, and an accountant, spreadsheet or another app takes care of it.",
             "No, I don't pay taxes":"For example, you're a student, between jobs, or supported by family.",
             "No, my income already arrives after tax":"You're an employee with a net salary: your employer pays the tax before the money reaches you (gross vs net)." },
     options:["Yes, I pay taxes myself and would like the app to help me manage them","No, I pay taxes but handle them elsewhere","No, my income already arrives after tax","No, I don't pay taxes","Not sure"], other:true },
@@ -266,7 +266,7 @@ const Q = [
 
   { id:"taxes_details", type:"multi", title:"What's true about your taxes?", hint:"Pick all that apply, or add your own.",
     skipIf: () => answers.taxes !== "Yes, I pay taxes myself and would like the app to help me manage them",
-    options:["I have income in different currencies (euro, dollar, pound, hryvnia, etc.)","Different income sources have different tax rates","I pay taxes in more than one country","None of these, it's simple"], other:true },
+    options:["I have income in different currencies (euro, dollar, pound, hryvnia, etc.)","Different income sources have different tax rates","I also pay VAT on my sales","I pay taxes in more than one country","None of these, it's simple"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
     rich:true,
