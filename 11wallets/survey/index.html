@@ -178,14 +178,16 @@
    ===================================================================== */
 const ENDPOINT = "https://formsubmit.co/ajax/yuliia.krusser@gmail.com";
 
-const NO_APP = ["Only my bank's app","A spreadsheet or notes","In my head","I don't track it"];
-const noApps = () => { const a = answers.apps_used || []; return a.length===0 || a.every(x => NO_APP.includes(x)); };
+const noApps = () => answers.used_app === "No, never";
 
 const Q = [
   { id:"intro", type:"intro" },
 
-  { id:"apps_used", type:"multi", title:"How do you keep track of your money?", hint:"Pick everything you use or have used.",
-    options:["Revolut","Monobank","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy","Only my bank's app","A spreadsheet or notes","In my head","I don't track it"], other:true },
+  { id:"used_app", type:"single", title:"Have you ever used a finance or budgeting app?",
+    options:["Yes, I use one now","Yes, but not anymore","No, never"] },
+
+  { id:"apps_used", type:"multi", title:"Which ones?", hint:"Pick all you've used, or add your own.", skipIf: noApps,
+    options:["Revolut","Monobank","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy"], other:true },
 
   { id:"apps_like", type:"multi", title:"What do you like about the apps you use?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["Quick to add a spending","Automatic bank sync","Clear charts and stats","Budgets and limits","Savings goals","Nice design","Several currencies","Sharing with a partner","Helpful reminders and tips","Free or good price"], other:true },
