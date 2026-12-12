@@ -132,9 +132,9 @@
   .gift-badge{flex:none;width:40px;height:40px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800;font-size:18px}
   .gift b{display:block;font-size:16px;font-weight:650;color:var(--lime);margin-bottom:2px}
   .gift span{display:block;font-size:14px;line-height:1.4;color:#D6D6DB}
-  .sbar{position:fixed;right:5px;top:52px;bottom:96px;width:4px;border-radius:4px;background:rgba(255,255,255,.08);z-index:6;opacity:0;transition:opacity .25s;pointer-events:none}
+  .sbar{position:fixed;right:5px;top:52px;bottom:96px;width:5px;border-radius:4px;background:rgba(255,255,255,.08);z-index:6;opacity:0;transition:opacity .25s;pointer-events:none}
   .sbar.on{opacity:1}
-  .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.45)}
+  .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.7)}
   .err{color:var(--pink);font-size:14px;margin-top:12px;min-height:18px}
 
   /* bottom bar */
@@ -200,7 +200,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r7";
+const BUILD = "2026-12-12-r8";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
