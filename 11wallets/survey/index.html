@@ -19,11 +19,12 @@
     --radius:22px;
   }
   *{box-sizing:border-box;margin:0;padding:0;font-style:normal !important}
-  html,body{height:100%;background:var(--bg);color:var(--text)}
+  html,body{background:var(--bg);color:var(--text)}
+  html{overflow-x:hidden}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
-    display:flex;flex-direction:column;min-height:100dvh;overflow-x:hidden;
+    display:flex;flex-direction:column;min-height:100dvh;
   }
   /* top bar */
   .top{
@@ -396,6 +397,8 @@ function choose(q, raw){
   }
 }
 
+function toTop(){ window.scrollTo(0,0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+
 function go(dir){
   if(busy) return;
   const q = Q[i];
@@ -410,7 +413,7 @@ function go(dir){
   busy = true;
   const sc = stage.querySelector(".screen");
   if(sc) sc.classList.add("out");
-  setTimeout(() => { i = n; busy = false; render(); window.scrollTo({top:0}); }, 220);
+  setTimeout(() => { i = n; busy = false; toTop(); render(); toTop(); requestAnimationFrame(toTop); }, 220);
 }
 
 function payload(){
