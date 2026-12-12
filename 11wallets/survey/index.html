@@ -138,6 +138,7 @@
   .sbar.on{opacity:1}
   .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.7)}
   .opt b.hl{font-weight:700;color:#fff}
+  .opt small.desc{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--muted)}
   .err{color:var(--pink);font-size:14px;margin-top:12px;min-height:18px}
 
   /* bottom bar */
@@ -203,7 +204,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r43";
+const BUILD = "2026-12-12-r44";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -253,6 +254,9 @@ const Q = [
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
   { id:"taxes", type:"single", title:"Do you want a finance app to help you with your taxes?", hint:"Pick one, or add your own.",
+    descs:{ "Yes, I pay taxes and would like the app to help me manage them":"You're freelance, self-employed or FOP, and want help setting money aside for taxes.",
+            "No, I pay taxes myself but handle them elsewhere":"You're freelance, self-employed or FOP, and an accountant, spreadsheet or another app takes care of it.",
+            "No, my income already arrives after tax":"You get a net salary: your employer pays the tax before the money reaches you (gross vs net)." },
     options:["Yes, I pay taxes and would like the app to help me manage them","No, I pay taxes myself but handle them elsewhere","No, my income already arrives after tax","Not sure"], other:true },
 
   { id:"taxes_help", type:"multi", title:"How do you want a finance app to help you with your taxes?", hint:"Pick all that apply, or add your own.",
@@ -364,7 +368,7 @@ function render(){
       html += `<div class="opts">` + optionsList(q).map((o,k) => {
         const sel = multi ? cur.includes(o) : cur===o;
         return `<button class="opt ${multi?"multi":""} ${sel?"sel":""}" data-v="${esc(o)}">
-                  <span class="key">${String.fromCharCode(65+k)}</span><span>${q.rich ? esc(o).replace(/\. (?=\S)/g, ".<br>").replace(/\b(Account|Wallet|wallet)\b/g, '<b class="hl">$1</b>') : esc(o)}</span>
+                  <span class="key">${String.fromCharCode(65+k)}</span><span>${q.descs && q.descs[o] ? esc(o) + `<small class="desc">${esc(q.descs[o])}</small>` : q.rich ? esc(o).replace(/\. (?=\S)/g, ".<br>").replace(/\b(Account|Wallet|wallet)\b/g, '<b class="hl">$1</b>') : esc(o)}</span>
                   <span class="tick">${tickSVG}</span></button>`;
       }).join("") + `</div>`;
       if(q.other){
