@@ -230,7 +230,8 @@ const Q = [
   { id:"wish", type:"longtext", title:"What's one thing you wish a finance app did for you?", hint:"Optional — anything goes.", optional:true,
     placeholder:"Type your answer…" },
 
-  { id:"email", type:"email", title:"Last one — your email", hint:"So I can reach out with a follow-up question if needed, get to know you a little better, and send you a discount when the app launches. No spam, ever.",
+  { id:"email", type:"email", optional:true, title:"Want to stay in touch?",
+    hint:"Optional. Leave your email to be the first to know when the finance app launches and get a small discount. You can skip this and still send your answers.",
     placeholder:"name@email.com" },
 
   { id:"done", type:"done" }
@@ -287,7 +288,7 @@ function render(){
         <div class="orb o1" style="left:0;top:0;width:120px;height:120px"></div>
       </div>
       <h1>Thank you!</h1>
-      <p class="hint">You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. I really appreciate your help and support.</p>
+      <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
     html = `<div class="eyebrow"><b>Step ${idx+1} of ${visibleQs().length}</b> · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()} · ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
@@ -318,13 +319,13 @@ function render(){
                  placeholder="${esc(q.placeholder||"")}" value="${esc(answers[q.id]||"")}">`;
       if(q.type==="email"){
         html += `<label class="consent"><input type="checkbox" id="consent" ${answers.consent!==false?"checked":""}>
-                 <span>Yes, you can email me follow-up questions and my launch discount. I can unsubscribe anytime.</span></label>`;
+                 <span>I'm open to a follow-up question by email. I can unsubscribe anytime.</span></label>`;
       }
     } else if(q.type==="longtext"){
       html += `<textarea class="field" id="txt" placeholder="${esc(q.placeholder||"")}">${esc(answers[q.id]||"")}</textarea>`;
     }
     html += `<div class="err" id="err"></div>`;
-    nextBtn.textContent = q.type==="email" ? "Send answers" : (q.optional && !hasAnswer(q) ? "Skip" : "Continue");
+    nextBtn.textContent = q.optional && !hasAnswer(q) ? "Skip" : "Continue";
   }
 
   stage.innerHTML = `<div class="screen">${html}</div>`;
@@ -343,7 +344,7 @@ function hasAnswer(q){
 function updateNext(){
   const q = Q[i];
   if(["intro","done"].includes(q.type)){ nextBtn.disabled=false; return; }
-  if(q.optional){ nextBtn.disabled=false; nextBtn.textContent = hasAnswer(q) ? "Continue" : "Skip"; return; }
+  if(q.optional){ nextBtn.disabled=false; nextBtn.textContent = q.type==="email" ? (hasAnswer(q) ? "Send answers" : "Skip and send") : (hasAnswer(q) ? "Continue" : "Skip"); return; }
   nextBtn.disabled = !hasAnswer(q);
 }
 
@@ -397,7 +398,7 @@ function toTop(){ window.scrollTo(0,0); document.documentElement.scrollTop = 0; 
 function go(dir){
   if(busy) return;
   const q = Q[i];
-  if(dir>0 && q.type==="email"){
+  if(dir>0 && q.type==="email" && (answers.email||"").trim()){
     const v = (answers.email||"").trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ document.getElementById("err").textContent = "Please enter a valid email."; return; }
   }
