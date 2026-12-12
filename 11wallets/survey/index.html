@@ -211,7 +211,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r52";
+const BUILD = "2026-12-12-r53";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -260,6 +260,10 @@ const Q = [
     conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
     options:["One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Cash","Savings or investments"], other:true },
 
+  { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
+    rich:true,
+    options:["Account is my bank or card. Wallet is a spending category, like food, rent, etc.","Account is my bank or card. Wallet is my cash.","Account and wallet mean the same: a place where my money is.","Wallet is a savings pot or goal.","Not sure"], other:true },
+
   { id:"taxes", type:"single", title:"Do you want a finance app to help you with your taxes?", hint:"Pick one, or add your own.",
     descs:{ "Yes, I pay taxes myself and would like the app to help me manage them":"You're freelance, self-employed or run a business, and want help setting money aside for taxes.",
             "No, I pay taxes but handle them elsewhere":"You're freelance, self-employed or run a business, and an accountant, spreadsheet or another app takes care of it.",
@@ -274,10 +278,6 @@ const Q = [
   { id:"taxes_details", type:"multi", title:"Which of these apply to you?", hint:"Pick all that apply.",
     skipIf: () => answers.taxes !== "Yes, I pay taxes myself and would like the app to help me manage them",
     options:["I earn in more than one currency","I pay taxes in more than one country","I pay VAT","None of these"], other:true },
-
-  { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
-    rich:true,
-    options:["Account is my bank or card. Wallet is a spending category, like food, rent, etc.","Account is my bank or card. Wallet is my cash.","Account and wallet mean the same: a place where my money is.","Wallet is a savings pot or goal.","Not sure"], other:true },
 
   { id:"home_first", type:"multi", max:3, title:"When you open a finance app, what do you want to see first?", hint:"Pick up to 3 that matter most.",
     options:() => [
