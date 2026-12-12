@@ -10,7 +10,7 @@ Support and privacy pages for the 11 family of apps (GitHub Pages, no build step
 - `/11plates/` 11 Plates support
 - `/11plates/privacy/` 11 Plates privacy policy
 - `/11plates/terms/` 11 Plates terms of use
-- `/11wallets/survey/` 11 Wallets money survey
+- `/survey/` money survey (same page also at `/11wallets/survey/`)
 
 11 Plates pages are generated from the app's `src/data/legal.ts`: in eleven-plates run
 `node --experimental-strip-types scripts/site-pages.mjs ../11things`.

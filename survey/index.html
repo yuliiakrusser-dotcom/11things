@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Money survey</title>
+<style>
+  /* ============ CONFIG lives in the script below (ENDPOINT) ============ */
+  :root{
+    --bg:#000000;
+    --card:#1C1C1E;
+    --card-2:#2C2C2E;
+    --card-3:#3A3A3C;
+    --text:#FFFFFF;
+    --muted:#8E8E93;
+    --lime:#D4FF3A;
+    --pink:#FF8FC8;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-style:normal !important}
+  html,body{background:var(--bg);color:var(--text)}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;min-height:100dvh;
+  }
+  /* top bar */
+  .top{
+    position:sticky;top:0;z-index:5;background:var(--bg);
+    padding:12px 20px 10px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .mark{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:var(--card);display:grid;place-items:center;
+    font-weight:700;font-size:14px;letter-spacing:-.5px;
+  }
+  .brand{font-size:15px;font-weight:600;letter-spacing:-.2px}
+  .brand span{color:var(--muted);font-weight:500}
+  .steps{flex:1;height:6px;border-radius:6px;background:var(--card-2);overflow:hidden}
+  .steps i{display:block;height:100%;width:0;background:var(--lime);border-radius:6px;transition:width .4s ease}
+  .top.hide{visibility:hidden}
+  .top{justify-content:center}
+  .top-inner{width:100%;max-width:560px;display:flex;align-items:center;gap:12px}
+  .count{display:block;min-width:40px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+
+  main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:16px 20px 150px}
+  main.center{align-items:center}
+  #stage{width:100%;max-width:560px}
+  .screen{width:100%;max-width:560px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+  .screen.out{animation:out .25s ease forwards}
+  @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0;transform:translateY(-16px)}}
+
+  .eyebrow{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .eyebrow b{color:var(--lime);font-weight:600}
+  h1{font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:700;margin-bottom:12px}
+  h2{font-size:26px;line-height:1.18;letter-spacing:-.5px;font-weight:650;margin-bottom:8px}
+  .hint{font-size:15px;color:var(--muted);line-height:1.45;margin-bottom:22px}
+
+  /* hero */
+  .hero-orbs{position:relative;height:150px;margin:0 0 26px;border-radius:var(--radius);background:var(--card);overflow:hidden}
+  .orb{position:absolute;border-radius:50%;
+       background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),rgba(255,255,255,0) 30%),var(--c);
+       box-shadow:inset -8px -10px 22px rgba(0,0,0,.35)}
+  .o1{--c:var(--pink);width:96px;height:96px;left:22px;top:28px}
+  .o2{--c:var(--lime);width:58px;height:58px;left:132px;top:62px}
+  .o3{--c:#7FA8FF;width:74px;height:74px;right:70px;top:16px}
+  .o4{--c:#F2F2F7;width:40px;height:40px;right:28px;top:94px}
+  .trio{display:flex;margin:0 0 30px}
+  .trio .orb + .orb{margin-left:-28px}
+  .trio .orb{position:relative;width:84px;height:84px;flex:none}
+  .hero-orbs .eleven{position:absolute;left:20px;bottom:14px;font-size:13px;color:var(--muted)}
+
+  /* options */
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    width:100%;text-align:left;border:0;cursor:pointer;color:var(--text);
+    background:var(--card);border-radius:18px;padding:16px 16px;
+    display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.3;
+    transition:background .15s ease, transform .1s ease;
+    font-family:inherit;
+  }
+  .opt:active{transform:scale(.985)}
+  .opt:hover{background:var(--card-2)}
+  .opt .key{
+    flex:none;width:26px;height:26px;border-radius:8px;background:var(--card-3);
+    display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)
+  }
+  /* radio (one answer) */
+  .opt .tick{margin-left:auto;width:24px;height:24px;border-radius:50%;flex:none;
+    border:2px solid #5A5A5E;background:transparent;display:grid;place-items:center;transition:border-color .15s, background .15s}
+  .opt .tick::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime);transform:scale(0);transition:transform .15s}
+  .opt .tick svg{display:none}
+  .opt.sel{background:var(--card-2)}
+  .opt.sel .key{background:var(--lime);color:#000}
+  .opt.sel .tick{border-color:var(--lime)}
+  .opt.sel .tick::after{transform:scale(1)}
+  /* checkbox (several answers) */
+  .opt.multi .tick{border-radius:7px}
+  .opt.multi .tick::after{display:none}
+  .opt.multi .tick svg{display:block;opacity:0;transition:opacity .15s}
+  .opt.multi.sel .tick{background:var(--lime);border-color:var(--lime)}
+  .opt.multi.sel .tick svg{opacity:1}
+
+  .other-input{margin-top:2px}
+  input.field, textarea.field{
+    width:100%;background:var(--card);border:0;outline:0;color:var(--text);
+    border-radius:18px;padding:18px;font-size:18px;font-family:inherit;
+    caret-color:var(--lime);
+  }
+  textarea.field{min-height:140px;resize:vertical;line-height:1.4;font-size:16px}
+  .field::placeholder{color:#5A5A5E}
+  .field:focus{box-shadow:0 0 0 2px var(--card-3)}
+
+  /* scale */
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale .opt{justify-content:center;font-size:20px;font-weight:600;padding:20px 0}
+  .scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:10px}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.4;cursor:pointer}
+  .consent input{appearance:none;width:22px;height:22px;border-radius:7px;background:var(--card-2);flex:none;margin-top:1px;cursor:pointer;display:grid;place-items:center}
+  .consent input:checked{background:var(--lime)}
+  .consent input:checked::after{content:"";width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+
+  .gift{display:flex;gap:14px;align-items:center;background:rgba(212,255,58,.10);border:1.5px solid var(--lime);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+  .gift-badge{flex:none;width:40px;height:40px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-weight:800;font-size:18px}
+  .gift b{display:block;font-size:16px;font-weight:650;color:var(--lime);margin-bottom:2px}
+  .gift span{display:block;font-size:14px;line-height:1.4;color:#D6D6DB}
+  .sbar{position:fixed;right:5px;top:52px;bottom:96px;width:4px;border-radius:4px;background:rgba(255,255,255,.08);z-index:6;opacity:0;transition:opacity .25s;pointer-events:none}
+  .sbar.on{opacity:1}
+  .sbar i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:rgba(255,255,255,.45)}
+  .err{color:var(--pink);font-size:14px;margin-top:12px;min-height:18px}
+
+  /* bottom bar */
+  .bottom{
+    position:fixed;left:0;right:0;bottom:0;z-index:5;
+    padding:28px 20px calc(4px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,var(--bg) 62%,rgba(0,0,0,0));
+    display:flex;justify-content:center;
+  }
+  .bar-wrap{width:100%;max-width:560px}
+  .bar{width:100%;display:flex;gap:10px;align-items:center}
+  .btn{
+    border:0;cursor:pointer;font-family:inherit;font-size:17px;font-weight:600;
+    border-radius:999px;padding:16px 22px;transition:opacity .15s, transform .1s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{flex:none;margin-left:auto;padding-left:34px;padding-right:34px;background:var(--text);color:#000}
+  .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
+  .btn.ghost{background:var(--card);color:var(--text);width:56px;height:56px;padding:0;flex:none;border-radius:50%;display:grid;place-items:center}
+  .btn.primary{height:56px;padding-top:0;padding-bottom:0}
+  .bar.intro{justify-content:flex-end}
+  .bar.intro .btn.primary{margin:0 0 0 auto;padding:0 44px}
+  .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+  @media (hover:none){.enter-hint{display:none}}
+
+  .done-orb{width:120px;height:120px;margin:0 0 26px}
+  .summary-chip{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;color:var(--muted);margin-top:8px}
+  .summary-chip b{color:var(--lime)}
+
+  @media (min-width:820px){
+    #stage,.screen,.top-inner,.steps,.bar-wrap{max-width:760px}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+
+<main><div id="stage"></div></main>
+<div class="sbar" id="sbar" aria-hidden="true"><i></i></div>
+
+<footer class="bottom" id="bottom">
+  <div class="bar-wrap">
+    <div class="bar">
+      <button class="btn ghost" id="back" aria-label="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+    <div class="enter-hint" id="enterHint">press Enter ↵</div>
+  </div>
+</footer>
+
+<script>
+/* Self-update: if a newer version is live, load it (avoids stale cached copies) */
+const BUILD = "2026-12-12-r4";
+(function(){
+  try{
+    if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
+    fetch(location.pathname + "?check=" + Date.now(), { cache:"no-store" })
+      .then(r => r.text())
+      .then(t => {
+        const m = t.match(/const BUILD = "([^"]+)"/);
+        if(m && m[1] !== BUILD && sessionStorage.getItem("reloaded") !== m[1]){
+          sessionStorage.setItem("reloaded", m[1]);
+          location.replace(location.pathname + "?r=" + encodeURIComponent(m[1]));
+        }
+      }).catch(()=>{});
+  }catch(e){}
+})();
+
+/* =====================================================================
+   CONFIG
+   Paste your Google Apps Script Web App URL here (see setup notes).
+   While it is empty, the survey runs in preview mode and saves nothing.
+   ===================================================================== */
+const ENDPOINT = "https://formsubmit.co/ajax/yuliia.krusser@gmail.com";
+
+const noApps = () => !(answers.track_with || []).includes("A finance or budgeting app");
+
+const Q = [
+  { id:"intro", type:"intro" },
+
+  { id:"track_with", type:"multi", title:"What do you use to track your finances?", hint:"Pick all that apply, or add your own.",
+    options:["My bank's app","A finance or budgeting app","AI like ChatGPT or Claude","A spreadsheet or notes","I don't track them"], other:true },
+
+  { id:"apps_used", type:"multi", title:"Which finance apps have you used, or use right now?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+    options:["YNAB","Monarch Money","Copilot Money","Spendee","Wallet by BudgetBakers","Money Manager","Monefy","Goodbudget","Toshl Finance","Cashew"], other:true },
+
+  { id:"apps_like", type:"multi", title:"What do you like about the apps you use?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+    options:["Quick to add a spending","Automatic bank sync","Clear charts and stats","Budgets and limits","Savings goals","Nice design","Several currencies","Sharing with a partner","Helpful reminders and tips","Free or good price"], other:true },
+
+  { id:"apps_dislike", type:"multi", title:"What don't you like, or would improve?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+    options:["Adding every spending takes too long","Too many categories","Hard to understand or use","The visual design could be better","Sync errors or wrong categories","Too expensive","Nothing, I like them"], other:true },
+
+  { id:"accounts_types", type:"multi", title:"Where do you keep your money?", hint:"Pick all that apply.",
+    conflicts:{ "One bank account":["Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)"], "Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)":["One bank account"] },
+    options:["Cash","One bank account","Several bank accounts (e.g. a local bank + Revolut, Monobank, Wise…)","Savings or investments"] },
+
+  { id:"home_first", type:"single", title:"When you open a finance app, what do you want to see first?", hint:"Pick the one that matters most.",
+    options:() => [
+      "How much I can still spend",
+      ...((answers.accounts_types||[]).some(x => x.startsWith("Several bank accounts")) ? ["All my accounts and their balances in one place"] : []),
+      "My latest transactions","Where I spent too much","Where I could save more","Stats and charts for the month"] },
+
+  { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
+    options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
+
+  { id:"plan_style", type:"multi", title:"How would you like to plan your spending?", hint:"Pick all that apply.",
+    options:["A % of income for each category (like 50/30/20)","A fixed monthly limit per category","Save first, spend the rest freely","Just see where my money goes","I don't want a plan"] },
+
+  { id:"top_categories", type:"multi", max:5, title:"Where does most of your money go?", hint:"Pick up to 5, or add your own.",
+    options:["Rent or mortgage","Groceries","Eating out and coffee","Transport","Bills and subscriptions","Health and beauty","Clothes and shopping","Travel","Kids and family","Fun and hobbies","Savings and investing","Gifts and donations"], other:true },
+
+  { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?",
+    options:["Account is my bank or card, wallet is a spending category","Account is my bank or card, wallet is my cash","Both mean the same: a place where my money is","Wallet is a savings pot or goal","Not sure"] },
+
+  { id:"daily_drivers", type:"multi", max:3, title:"What would make you open a finance app every day?", hint:"Pick up to 3.",
+    options:["Adding a spending in under 5 seconds","Beautiful, calm design","Home screen widgets","A weekly recap","Savings goals","It helps me manage my money smartly","Smart tips and insights","Sharing with a partner","Automatic bank import"], other:true },
+
+  { id:"wish", type:"longtext", title:"What's one thing you wish a finance app did for you?", hint:"Optional — anything goes.", optional:true,
+    placeholder:"Type your answer…" },
+
+  { id:"email", type:"email", optional:true, title:"Want to stay in touch?",
+    hint:"Optional. You can skip this and still send your answers.",
+    placeholder:"name@email.com" },
+
+  { id:"done", type:"done" }
+];
+
+const answers = {};
+const others = {};
+let i = 0, busy = false, sent = false;
+const stage = document.getElementById("stage");
+const nextBtn = document.getElementById("next");
+const backBtn = document.getElementById("back");
+const bottom = document.getElementById("bottom");
+const realQs = Q.filter(q => !["intro","done"].includes(q.type));
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tickSVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function visibleQs(){ return realQs.filter(x => !(x.skipIf && x.skipIf())); }
+function progress(){
+  const q = Q[i];
+  const vis = visibleQs();
+  const idx = vis.indexOf(q);
+  const pct = idx >= 0 ? Math.round((idx+1) / (vis.length+1) * 100) : 100;
+  document.querySelector(".top").classList.toggle("hide", idx < 0);
+  document.querySelector("main").classList.toggle("center", idx < 0);
+  document.getElementById("steps").innerHTML = `<i style="width:${pct}%"></i>`;
+  document.getElementById("count").textContent = pct + "%";
+}
+
+function optionsList(q){
+  const base = typeof q.options === "function" ? q.options() : q.options;
+  const opts = q.other ? [...base, "Other"] : base;
+  return opts;
+}
+
+function render(){
+  const q = Q[i];
+  progress();
+  backBtn.style.display = (i===0 || q.type==="done") ? "none" : "";
+  document.querySelector(".bar").classList.toggle("intro", q.type==="intro");
+  bottom.style.display = q.type==="done" ? "none" : "flex";
+  let html = "";
+  const idx = visibleQs().indexOf(q);
+
+  if(q.type==="intro"){
+    html = `
+      <div class="trio" aria-hidden="true">
+        <div class="orb" style="--c:var(--pink)"></div><div class="orb" style="--c:var(--lime)"></div>
+      </div>
+      <div class="eyebrow"><b>●</b> About 2 minutes</div>
+      <h1>How do you handle your money?</h1>
+      <p class="hint">I'm designing a calm finance app, and your answers will shape what it becomes. There are no right or wrong answers.</p>`;
+    nextBtn.textContent = "Start";
+  } else if(q.type==="done"){
+    html = `
+      <div class="hero-orbs done-orb" aria-hidden="true" style="background:transparent">
+        <div class="orb o1" style="left:0;top:0;width:120px;height:120px"></div>
+      </div>
+      <h1>Thank you!</h1>
+      <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
+      <div class="summary-chip" id="status">Sending…</div>`;
+  } else {
+    html = `<div class="eyebrow">${q.optional ? "Optional" : q.type==="multi" ? (q.max ? "Choose up to "+q.max : "Choose one or multiple") : q.type==="single" ? "Choose one" : ""}</div>
+            <h2>${esc(q.title)}</h2>
+            ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
+
+    if(q.type==="single" || q.type==="multi"){
+      const multi = q.type==="multi";
+      if(!multi && answers[q.id] && !optionsList(q).includes(answers[q.id])) delete answers[q.id];
+      const cur = answers[q.id] || (multi ? [] : null);
+      html += `<div class="opts">` + optionsList(q).map((o,k) => {
+        const sel = multi ? cur.includes(o) : cur===o;
+        return `<button class="opt ${multi?"multi":""} ${sel?"sel":""}" data-v="${esc(o)}">
+                  <span class="key">${String.fromCharCode(65+k)}</span><span>${esc(o)}</span>
+                  <span class="tick">${tickSVG}</span></button>`;
+      }).join("") + `</div>`;
+      if(q.other){
+        const show = multi ? cur.includes("Other") : cur==="Other";
+        html += `<div class="other-input" style="margin-top:10px;${show?"":"display:none"}" id="otherWrap">
+                   <input class="field" id="otherInput" placeholder="Type your own answer…" value="${esc(others[q.id]||"")}"></div>`;
+      }
+    } else if(q.type==="scale"){
+      const cur = answers[q.id];
+      html += `<div class="scale">` + [1,2,3,4,5].map(n =>
+        `<button class="opt ${cur===n?"sel":""}" data-v="${n}">${n}</button>`).join("") +
+        `</div><div class="scale-labels"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div>`;
+    } else if(q.type==="text" || q.type==="email"){
+      if(q.type==="email"){
+        html += `<div class="gift"><div class="gift-badge">%</div><div><b>Get a launch discount</b><span>Leave your email and you'll get a discount when the app launches, plus first access.</span></div></div>
+                 <input class="field" id="nameInput" type="text" autocomplete="given-name" placeholder="Your name" value="${esc(answers.name||"")}" style="margin-bottom:10px">`;
+      }
+      html += `<input class="field" id="txt" type="${q.type==="email"?"email":"text"}" autocomplete="${q.type==="email"?"email":"country-name"}"
+                 placeholder="${esc(q.placeholder||"")}" value="${esc(answers[q.id]||"")}">`;
+      if(q.type==="email"){
+        html += `<label class="consent"><input type="checkbox" id="consent" ${answers.consent!==false?"checked":""}>
+                 <span>I'm open to a follow-up question by email. I can unsubscribe anytime.</span></label>`;
+      }
+    } else if(q.type==="longtext"){
+      html += `<textarea class="field" id="txt" placeholder="${esc(q.placeholder||"")}">${esc(answers[q.id]||"")}</textarea>`;
+    }
+    html += `<div class="err" id="err"></div>`;
+    nextBtn.textContent = q.optional && !hasAnswer(q) ? "Skip" : "Next";
+  }
+
+  stage.innerHTML = `<div class="screen">${html}</div>`;
+  bind(q);
+  updateNext();
+  if(q.type==="done") submit();
+  setTimeout(updateScrollbar, 60); setTimeout(updateScrollbar, 500);
+}
+
+function hasAnswer(q){
+  const a = answers[q.id];
+  if(q.type==="multi") return Array.isArray(a) && a.length>0;
+  if(q.type==="text"||q.type==="longtext"||q.type==="email") return !!(a && String(a).trim());
+  return a!==undefined && a!==null;
+}
+
+function updateNext(){
+  const q = Q[i];
+  if(["intro","done"].includes(q.type)){ nextBtn.disabled=false; return; }
+  if(q.optional){ nextBtn.disabled=false; nextBtn.textContent = q.type==="email" ? (hasAnswer(q) ? "Send answers" : "Skip and send") : (hasAnswer(q) ? "Next" : "Skip"); return; }
+  nextBtn.disabled = !hasAnswer(q);
+}
+
+function bind(q){
+  stage.querySelectorAll(".opt").forEach(btn => {
+    btn.addEventListener("click", () => choose(q, btn.dataset.v));
+  });
+  const other = document.getElementById("otherInput");
+  if(other) other.addEventListener("input", e => others[q.id] = e.target.value);
+  const txt = document.getElementById("txt");
+  if(txt){
+    txt.addEventListener("input", e => { answers[q.id] = e.target.value; updateNext(); document.getElementById("err").textContent=""; });
+    setTimeout(()=>(document.getElementById("nameInput")||txt).focus({preventScroll:true}), 350);
+  }
+  const nm = document.getElementById("nameInput");
+  if(nm) nm.addEventListener("input", e => answers.name = e.target.value);
+  const consent = document.getElementById("consent");
+  if(consent) consent.addEventListener("change", e => answers.consent = e.target.checked);
+}
+
+function choose(q, raw){
+  const v = q.type==="scale" ? Number(raw) : raw;
+  if(q.type==="multi"){
+    let cur = answers[q.id] ? [...answers[q.id]] : [];
+    const exclusive = /^(I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(v);
+    if(cur.includes(v)) cur = cur.filter(x => x!==v);
+    else {
+      if(exclusive) cur = [v];
+      else {
+        if(q.conflicts && q.conflicts[v]) cur = cur.filter(x => !q.conflicts[v].includes(x));
+        cur = cur.filter(x => !/^(I don't track them|Nothing, I like them|I don't really track it|Prefer not to say|I don't want a plan)$/.test(x));
+        if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
+        cur.push(v);
+      }
+    }
+    answers[q.id] = cur;
+    document.getElementById("err").textContent = "";
+    stage.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", cur.includes(b.dataset.v)));
+    const w = document.getElementById("otherWrap");
+    if(w){ const on = cur.includes("Other"); w.style.display = on?"":"none"; if(on) document.getElementById("otherInput").focus(); }
+    updateNext();
+  } else {
+    answers[q.id] = v;
+    stage.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", String(b.dataset.v)===String(v)));
+    const w = document.getElementById("otherWrap");
+    if(w){ const on = v==="Other"; w.style.display = on?"":"none"; if(on){ document.getElementById("otherInput").focus(); updateNext(); return; } }
+    updateNext();
+  }
+}
+
+function toTop(){ window.scrollTo(0,0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+
+function go(dir){
+  if(busy) return;
+  const q = Q[i];
+  if(dir>0 && q.type==="email" && (answers.email||"").trim()){
+    const v = (answers.email||"").trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ document.getElementById("err").textContent = "Please enter a valid email."; return; }
+  }
+  if(dir>0 && !q.optional && !["intro","done"].includes(q.type) && !hasAnswer(q)) return;
+  let n = i + dir;
+  while(n>0 && n<Q.length-1 && Q[n].skipIf && Q[n].skipIf()) n += dir;
+  if(n<0 || n>=Q.length) return;
+  busy = true;
+  const sc = stage.querySelector(".screen");
+  if(sc) sc.classList.add("out");
+  setTimeout(() => { i = n; busy = false; toTop(); render(); toTop(); requestAnimationFrame(toTop); }, 220);
+}
+
+function payload(){
+  const p = { submitted_at: new Date().toISOString(), language: navigator.language || "", source: location.href.split("?")[0] };
+  realQs.forEach(q => {
+    let a = answers[q.id];
+    if(Array.isArray(a)) a = a.map(x => x==="Other" && others[q.id] ? "Other: "+others[q.id] : x).join("; ");
+    else if(a==="Other" && others[q.id]) a = "Other: " + others[q.id];
+    if(q.skipIf && q.skipIf()) a = "Skipped — no finance app";
+    p[q.id] = a===undefined || a===null ? "" : a;
+  });
+  p.name = (answers.name||"").trim();
+  p.beta_consent = answers.consent===false ? "no" : "yes";
+  return p;
+}
+
+async function submit(){
+  if(sent) return; sent = true;
+  const status = document.getElementById("status");
+  const data = payload();
+  if(!ENDPOINT){
+    console.log("Preview mode — would send:", data);
+    if(location.search.includes("preview")) status.innerHTML = "Preview mode · <b>not saved</b>";
+    else status.remove();
+    return;
+  }
+  try{
+    const body = Object.assign({ _subject: "Money survey — new response", _template: "table", _captcha: "false" }, data);
+    const res = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
+    if(!res.ok) throw new Error(res.status);
+    status.innerHTML = "<b>●</b> Answers saved";
+  }catch(e){
+    status.innerHTML = "Couldn't send — please check your connection and try again";
+    sent = false;
+    const retry = document.createElement("button");
+    retry.className = "btn primary"; retry.style.marginTop = "16px"; retry.style.width = "100%";
+    retry.textContent = "Try again";
+    retry.onclick = () => { retry.remove(); status.textContent = "Sending…"; submit(); };
+    status.after(retry);
+  }
+}
+
+nextBtn.addEventListener("click", () => go(1));
+backBtn.addEventListener("click", () => go(-1));
+document.addEventListener("keydown", e => {
+  const q = Q[i];
+  if(e.key==="Enter" && !(e.target.tagName==="TEXTAREA" && !e.metaKey && !e.ctrlKey)){
+    if(e.target.id==="otherInput" || !nextBtn.disabled){ e.preventDefault(); go(1); }
+    return;
+  }
+  if(["INPUT","TEXTAREA"].includes(e.target.tagName)) return;
+  if(q.type==="single"||q.type==="multi"){
+    const k = e.key.toUpperCase().charCodeAt(0) - 65;
+    const opts = optionsList(q);
+    if(e.key.length===1 && k>=0 && k<opts.length) choose(q, opts[k]);
+  } else if(q.type==="scale" && /^[1-5]$/.test(e.key)) choose(q, e.key);
+});
+
+function updateScrollbar(){
+  const bar = document.getElementById("sbar"), thumb = bar.firstElementChild;
+  const doc = document.documentElement, view = window.innerHeight, full = doc.scrollHeight;
+  if(full <= view + 4){ bar.classList.remove("on"); return; }
+  bar.classList.add("on");
+  const track = bar.clientHeight, h = Math.max(32, track * view / full);
+  const maxScroll = full - view, y = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  thumb.style.height = h + "px"; thumb.style.transform = `translateY(${(track - h) * y}px)`;
+}
+window.addEventListener("scroll", updateScrollbar, {passive:true});
+window.addEventListener("resize", updateScrollbar);
+
+render();
+</script>
+</body>
+</html>
