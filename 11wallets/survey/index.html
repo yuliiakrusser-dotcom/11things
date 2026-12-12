@@ -135,7 +135,8 @@
     background:linear-gradient(to top,var(--bg) 70%,rgba(0,0,0,0));
     display:flex;justify-content:center;
   }
-  .bar{width:100%;max-width:560px;display:flex;gap:10px;align-items:center}
+  .bar-wrap{width:100%;max-width:560px}
+  .bar{width:100%;display:flex;gap:10px;align-items:center}
   .btn{
     border:0;cursor:pointer;font-family:inherit;font-size:17px;font-weight:600;
     border-radius:999px;padding:16px 22px;transition:opacity .15s, transform .1s;
@@ -153,6 +154,11 @@
   .done-orb{width:120px;height:120px;margin:0 0 26px}
   .summary-chip{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;color:var(--muted);margin-top:8px}
   .summary-chip b{color:var(--lime)}
+
+  @media (min-width:820px){
+    #stage,.screen,.top-inner,.steps,.bar-wrap{max-width:760px}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  }
 </style>
 </head>
 <body>
@@ -167,7 +173,7 @@
 <main><div id="stage"></div></main>
 
 <footer class="bottom" id="bottom">
-  <div style="width:100%;max-width:560px">
+  <div class="bar-wrap">
     <div class="bar">
       <button class="btn ghost" id="back" aria-label="Back">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -194,7 +200,7 @@ const Q = [
   { id:"track_with", type:"multi", title:"What do you use to track your finances?", hint:"Pick all that apply, or add your own.",
     options:["My bank's app","A finance or budgeting app","AI like ChatGPT or Claude","A spreadsheet or notes","I don't track them"], other:true },
 
-  { id:"apps_used", type:"multi", title:"Which finance apps?", hint:"Pick all you use or have used, or add your own.", skipIf: noApps,
+  { id:"apps_used", type:"multi", title:"Which finance apps have you used, or use right now?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["YNAB","Monarch Money","Copilot Money","Spendee","Wallet by BudgetBakers","Money Manager","Monefy","Goodbudget","Toshl Finance","Cashew"], other:true },
 
   { id:"apps_like", type:"multi", title:"What do you like about the apps you use?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
