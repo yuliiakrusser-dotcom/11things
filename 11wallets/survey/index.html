@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>11 Things · Money survey</title>
+<title>Money survey</title>
 <style>
   /* ============ CONFIG lives in the script below (ENDPOINT) ============ */
   :root{
@@ -38,7 +38,7 @@
   }
   .brand{font-size:15px;font-weight:600;letter-spacing:-.2px}
   .brand span{color:var(--muted);font-weight:500}
-  .progress{flex:1;height:4px;background:var(--card-2);border-radius:4px;overflow:hidden;margin-left:8px}
+  .progress{flex:1;height:4px;background:var(--card-2);border-radius:4px;overflow:hidden}
   .progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:4px;transition:width .4s ease}
   .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
 
@@ -149,8 +149,6 @@
 <body>
 
 <header class="top">
-  <div class="mark" aria-hidden="true">11</div>
-  <div class="brand">11 Things <span>· Money</span></div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
   <div class="count" id="count"></div>
 </header>
@@ -286,7 +284,7 @@ function render(){
       </div>
       <div class="eyebrow"><b>●</b> 3 minutes · ${realQs.length} questions</div>
       <h1>How do you handle your money?</h1>
-      <p class="hint">I'm designing a calm finance app from the <b style="color:#fff;font-weight:600">11 Things</b> family. Your answers will shape what it becomes. There are no right or wrong answers.</p>`;
+      <p class="hint">I'm designing a calm finance app, and your answers will shape what it becomes. There are no right or wrong answers.</p>`;
     nextBtn.textContent = "Start";
   } else if(q.type==="done"){
     html = `
@@ -439,7 +437,7 @@ async function submit(){
     return;
   }
   try{
-    const body = Object.assign({ _subject: "11 Things money survey — new response", _template: "table", _captcha: "false" }, data);
+    const body = Object.assign({ _subject: "Money survey — new response", _template: "table", _captcha: "false" }, data);
     const res = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) });
     if(!res.ok) throw new Error(res.status);
     status.innerHTML = "<b>●</b> Answers saved";
