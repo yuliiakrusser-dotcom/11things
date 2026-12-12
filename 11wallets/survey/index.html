@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r37";
+const BUILD = "2026-12-12-r38";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -261,7 +261,7 @@ const Q = [
 
   { id:"taxes_details", type:"multi", title:"What's true about your taxes?", hint:"Pick all that apply, or add your own.",
     skipIf: () => answers.taxes !== "Yes, I pay taxes myself and would like the app to help me manage them",
-    options:["I have income in different currencies (euro, dollar, hryvnia…)","Different income sources have different tax rates","I pay taxes in more than one country","None of these, it's simple"], other:true },
+    options:["I have income in different currencies (euro, dollar, pound, hryvnia, etc.)","Different income sources have different tax rates","I pay taxes in more than one country","None of these, it's simple"], other:true },
 
   { id:"wallet_meaning", type:"single", title:"In a finance app, what do “account” and “wallet” mean to you?", hint:"Pick one, or add your own.",
     rich:true,
