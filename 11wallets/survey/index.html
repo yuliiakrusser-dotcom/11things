@@ -137,9 +137,10 @@
   .btn:active{transform:scale(.98)}
   .btn.primary{flex:1;background:var(--text);color:#000}
   .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
-  .btn.ghost{background:var(--card);color:var(--text);width:54px;padding:16px 0;display:grid;place-items:center}
+  .btn.ghost{background:var(--card);color:var(--text);width:56px;height:56px;padding:0;flex:none;border-radius:50%;display:grid;place-items:center}
+  .btn.primary{height:56px;padding-top:0;padding-bottom:0}
   .bar.intro{justify-content:center}
-  .bar.intro .btn.primary{flex:none;padding:16px 56px}
+  .bar.intro .btn.primary{flex:none;padding:0 56px}
   .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
   @media (hover:none){.enter-hint{display:none}}
 
