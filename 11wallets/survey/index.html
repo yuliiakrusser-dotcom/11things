@@ -203,7 +203,7 @@
 
 <script>
 /* Self-update: if a newer version is live, load it (avoids stale cached copies) */
-const BUILD = "2026-12-12-r29";
+const BUILD = "2026-12-12-r30";
 (function(){
   try{
     if(location.search.includes("r=")) history.replaceState(null, "", location.pathname);
@@ -237,7 +237,7 @@ const Q = [
 
   { id:"why_no_tracking", type:"multi", title:"Why don't you track your finances?", hint:"Pick all that apply, or add your own.",
     skipIf: () => !(answers.track_with || []).includes("I don't track them"),
-    options:["It takes too much time","I haven't found an app I like","I tried, but couldn't keep it up","I don't know where to start","It makes me stressed","I roughly know where my money goes"], other:true },
+    options:["It takes too much time","I haven't found an app I like","I tried, but couldn't keep it up","I don't know where to start","It makes me stressed","I keep track in my head, I don't need an app or a spreadsheet"], other:true },
 
   { id:"apps_used", type:"multi", title:"Which finance apps have you used, or use right now?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
     options:["YNAB","Monarch Money","Copilot Money","Spendee","Wallet by BudgetBakers","Money Manager","Monefy","Goodbudget","Toshl Finance","Cashew"], other:true },
