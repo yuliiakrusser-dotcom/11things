@@ -173,14 +173,26 @@
    ===================================================================== */
 const ENDPOINT = "";
 
+const NO_APP = ["Only my bank's app","No, I don't use any"];
+const noApps = () => { const a = answers.apps_used || []; return a.length===0 || a.every(x => NO_APP.includes(x)); };
+
 const Q = [
   { id:"intro", type:"intro" },
 
   { id:"track_method", type:"multi", title:"How do you keep track of your money today?", hint:"Pick all that apply.",
     options:["Only my banking app","A spreadsheet (Excel, Numbers, Notion…)","A finance / budgeting app","Notes or paper","In my head","I don't really track it"] },
 
-  { id:"apps_used", type:"multi", title:"Which finance apps have you used?", hint:"Pick all that apply.",
-    options:["Revolut","Monobank","My bank's own app","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy","None of these"], other:true },
+  { id:"apps_used", type:"multi", title:"Do you use any finance or budgeting apps?", hint:"Pick all you've used, now or before.",
+    options:["Revolut","Monobank","YNAB","Monarch Money","Copilot","Spendee","Wallet (BudgetBakers)","Money Manager / Monefy","Only my bank's app","No, I don't use any"], other:true },
+
+  { id:"apps_status", type:"single", title:"Are you still using them?", skipIf: noApps,
+    options:["Yes, and I'm happy with it","Yes, but I'm not fully happy","I stopped using them"] },
+
+  { id:"apps_like", type:"multi", title:"What do you like about those apps?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+    options:["Quick to add a spending","Automatic bank sync","Clear charts and stats","Budgets and limits","Savings goals","Nice design","Several currencies","Sharing with a partner","Helpful reminders and tips","Free or good price"], other:true },
+
+  { id:"apps_dislike", type:"multi", title:"What don't you like about them?", hint:"Pick all that apply, or add your own.", skipIf: noApps,
+    options:["Entering every spending is tedious","Too many categories to manage","I don't want to connect my bank","Sync errors or wrong categories","Too expensive","Notifications make me feel guilty","Confusing or ugly","Doesn't support my bank or currency","Missing something I need","Nothing, I like them"], other:true },
 
   { id:"accounts_count", type:"single", title:"How many accounts or cards do you use regularly?", hint:"Count cash too.",
     options:["1","2–3","4–5","6 or more"] },
@@ -193,10 +205,6 @@ const Q = [
 
   { id:"frustrations", type:"multi", max:3, title:"What's hardest for you when it comes to money?", hint:"Pick up to 3 that feel most true for you.",
     options:["I don't know where my money goes","Small purchases add up","I can't save consistently","My income is irregular","Tracking takes too long","Too many accounts and apps","Shared expenses with partner or friends","Juggling currencies"], other:true },
-
-  { id:"quit_reasons", type:"multi", title:"If you stopped using a finance app, why?", hint:"Pick all that apply.",
-    skipIf: () => (answers.apps_used||[]).includes("None of these"),
-    options:["I still use one — I haven't stopped","Entering every expense was tedious","Too many categories to manage","I didn't want to connect my bank","Sync errors or wrong categories","Too expensive","Notifications made me feel guilty","It looked confusing or ugly"], other:true },
 
   { id:"log_frequency", type:"single", title:"How often would you realistically log a spending by hand?",
     options:["Right after each purchase","Once a day","A few times a week","Once a week","Only if it's automatic"] },
@@ -302,7 +310,7 @@ function render(){
       if(q.other){
         const show = multi ? cur.includes("Other") : cur==="Other";
         html += `<div class="other-input" style="margin-top:10px;${show?"":"display:none"}" id="otherWrap">
-                   <input class="field" id="otherInput" placeholder="Tell me which…" value="${esc(others[q.id]||"")}"></div>`;
+                   <input class="field" id="otherInput" placeholder="Type your own answer…" value="${esc(others[q.id]||"")}"></div>`;
       }
     } else if(q.type==="scale"){
       const cur = answers[q.id];
@@ -362,12 +370,12 @@ function choose(q, raw){
   const v = q.type==="scale" ? Number(raw) : raw;
   if(q.type==="multi"){
     let cur = answers[q.id] ? [...answers[q.id]] : [];
-    const exclusive = /^(None of these|I still use one — I haven't stopped|I don't really track it|Prefer not to say)$/.test(v);
+    const exclusive = /^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say)$/.test(v);
     if(cur.includes(v)) cur = cur.filter(x => x!==v);
     else {
       if(exclusive) cur = [v];
       else {
-        cur = cur.filter(x => !/^(None of these|I still use one — I haven't stopped|I don't really track it|Prefer not to say)$/.test(x));
+        cur = cur.filter(x => !/^(No, I don't use any|Nothing, I like them|I don't really track it|Prefer not to say)$/.test(x));
         if(q.max && cur.length >= q.max){ document.getElementById("err").textContent = `You can pick up to ${q.max}.`; return; }
         cur.push(v);
       }
@@ -410,7 +418,7 @@ function payload(){
     let a = answers[q.id];
     if(Array.isArray(a)) a = a.map(x => x==="Other" && others[q.id] ? "Other: "+others[q.id] : x).join("; ");
     else if(a==="Other" && others[q.id]) a = "Other: " + others[q.id];
-    if(q.skipIf && q.skipIf()) a = "Skipped — never used a finance app";
+    if(q.skipIf && q.skipIf()) a = "Skipped — no finance app";
     p[q.id] = a===undefined || a===null ? "" : a;
   });
   p.beta_consent = answers.consent===false ? "no" : "yes";
