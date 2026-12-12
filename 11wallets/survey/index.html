@@ -64,7 +64,8 @@
   .o2{--c:var(--lime);width:58px;height:58px;left:132px;top:62px}
   .o3{--c:#7FA8FF;width:74px;height:74px;right:70px;top:16px}
   .o4{--c:#F2F2F7;width:40px;height:40px;right:28px;top:94px}
-  .trio{display:flex;gap:14px;margin:0 0 30px}
+  .trio{display:flex;margin:0 0 30px}
+  .trio .orb + .orb{margin-left:-28px}
   .trio .orb{position:relative;width:84px;height:84px;flex:none}
   .hero-orbs .eleven{position:absolute;left:20px;bottom:14px;font-size:13px;color:var(--muted)}
 
@@ -281,7 +282,7 @@ function render(){
   if(q.type==="intro"){
     html = `
       <div class="trio" aria-hidden="true">
-        <div class="orb" style="--c:var(--pink)"></div><div class="orb" style="--c:var(--lime)"></div><div class="orb" style="--c:#B69CFF"></div>
+        <div class="orb" style="--c:var(--pink)"></div><div class="orb" style="--c:var(--lime)"></div>
       </div>
       <div class="eyebrow"><b>●</b> 3 minutes · ${realQs.length} questions</div>
       <h1>How do you handle your money?</h1>
