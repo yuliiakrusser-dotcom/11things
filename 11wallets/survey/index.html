@@ -29,7 +29,7 @@
   /* top bar */
   .top{
     position:sticky;top:0;z-index:5;background:var(--bg);
-    padding:calc(14px + env(safe-area-inset-top)) 20px 12px;
+    padding:12px 20px 10px;
     display:flex;align-items:center;gap:12px;
   }
   .mark{
@@ -39,16 +39,16 @@
   }
   .brand{font-size:15px;font-weight:600;letter-spacing:-.2px}
   .brand span{color:var(--muted);font-weight:500}
-  .steps{flex:1;display:flex;gap:4px;align-items:center;max-width:560px}
-  .steps i{flex:1;height:4px;border-radius:4px;background:var(--card-2);transition:background .3s ease}
-  .steps i.done{background:var(--lime)}
-  .steps i.now{background:var(--lime)}
+  .steps{flex:1;height:6px;border-radius:6px;background:var(--card-2);overflow:hidden}
+  .steps i{display:block;height:100%;width:0;background:var(--lime);border-radius:6px;transition:width .4s ease}
+  .top.hide{visibility:hidden}
   .top{justify-content:center}
   .top-inner{width:100%;max-width:560px;display:flex;align-items:center;gap:12px}
-  .count{display:none}
+  .count{display:block;min-width:40px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
   .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
 
-  main{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 20px 120px}
+  main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:16px 20px 120px}
+  main.center{align-items:center}
   #stage{width:100%;max-width:560px}
   .screen{width:100%;max-width:560px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
   .screen.out{animation:out .25s ease forwards}
@@ -135,7 +135,7 @@
   /* bottom bar */
   .bottom{
     position:fixed;left:0;right:0;bottom:0;z-index:5;
-    padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+    padding:10px 20px calc(6px + env(safe-area-inset-bottom));
     background:linear-gradient(to top,var(--bg) 70%,rgba(0,0,0,0));
     display:flex;justify-content:center;
   }
@@ -150,8 +150,8 @@
   .btn.primary[disabled]{background:var(--card-2);color:#5A5A5E;cursor:default}
   .btn.ghost{background:var(--card);color:var(--text);width:56px;height:56px;padding:0;flex:none;border-radius:50%;display:grid;place-items:center}
   .btn.primary{height:56px;padding-top:0;padding-bottom:0}
-  .bar.intro{justify-content:center}
-  .bar.intro .btn.primary{margin:0 auto;padding:0 56px}
+  .bar.intro{justify-content:flex-start}
+  .bar.intro .btn.primary{margin:0;padding:0 44px}
   .enter-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
   @media (hover:none){.enter-hint{display:none}}
 
@@ -265,9 +265,11 @@ function progress(){
   const q = Q[i];
   const vis = visibleQs();
   const idx = vis.indexOf(q);
-  const cur = q.type==="done" ? vis.length : q.type==="intro" ? -1 : idx;
-  document.getElementById("steps").innerHTML = vis.map((_,k) => `<i class="${k<cur?"done":k===cur?"now":""}"></i>`).join("");
-  document.getElementById("count").textContent = idx >= 0 ? `Step ${idx+1} of ${vis.length}` : q.type==="intro" ? `${vis.length} steps` : "";
+  const pct = idx >= 0 ? Math.round((idx+1) / (vis.length+1) * 100) : 100;
+  document.querySelector(".top").classList.toggle("hide", idx < 0);
+  document.querySelector("main").classList.toggle("center", idx < 0);
+  document.getElementById("steps").innerHTML = `<i style="width:${pct}%"></i>`;
+  document.getElementById("count").textContent = pct + "%";
 }
 
 function optionsList(q){
@@ -303,7 +305,7 @@ function render(){
       <p class="hint">${(answers.email||"").trim() ? "You'll be the first to know when the finance app launches, and you'll get a small discount as a thank-you. " : "Your answers will help shape the finance app. "}I really appreciate your help and support.</p>
       <div class="summary-chip" id="status">Sending…</div>`;
   } else {
-    html = `<div class="eyebrow"><b>Step ${idx+1} of ${visibleQs().length}</b> · ${(() => { const left = visibleQs().length - idx - 1; return left===0 ? "last question" : left===1 ? "1 left" : left+" left"; })()} · ${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
+    html = `<div class="eyebrow">${q.optional ? "optional" : q.type==="multi" ? (q.max ? "choose up to "+q.max : "choose any") : q.type==="single" ? "choose one" : ""}</div>
             <h2>${esc(q.title)}</h2>
             ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<div style="height:14px"></div>`}`;
 
